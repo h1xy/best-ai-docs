@@ -1,0 +1,98 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "OAIBest API",
+  "colors": {
+    "primary": "#2563EB",
+    "light": "#60A5FA",
+    "dark": "#1D4ED8"
+  },
+  "navbar": {
+    "primary": {
+      "type": "button",
+      "label": "Console",
+      "href": "https://api.oaibest.com/console/token"
+    }
+  },
+  "navigation": {
+    "languages": [
+      {
+        "language": "zh",
+        "default": true,
+        "groups": [
+          {
+            "group": "快速开始",
+            "pages": [
+              "index",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "API 基础",
+            "pages": [
+              "api/authentication",
+              "api/sdk",
+              "api/errors"
+            ]
+          },
+          {
+            "group": "客户端与 Agent 接入",
+            "pages": [
+              "clients/overview",
+              "clients/claude-code",
+              "clients/codex",
+              "clients/cursor",
+              "clients/opencode",
+              "clients/cline",
+              "clients/gemini-cli",
+              "clients/pi",
+              "clients/magpie",
+              "clients/hermes-agent",
+              "clients/openclaw",
+              "clients/cherry-studio",
+              "clients/chatbox"
+            ]
+          }
+        ]
+      },
+      {
+        "language": "en",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "en/index",
+              "en/quickstart"
+            ]
+          },
+          {
+            "group": "API basics",
+            "pages": [
+              "en/api/authentication",
+              "en/api/sdk",
+              "en/api/errors"
+            ]
+          },
+          {
+            "group": "Clients and agents",
+            "pages": [
+              "en/clients/overview",
+              "en/clients/claude-code",
+              "en/clients/codex",
+              "en/clients/cursor",
+              "en/clients/opencode",
+              "en/clients/cline",
+              "en/clients/gemini-cli",
+              "en/clients/pi",
+              "en/clients/magpie",
+              "en/clients/hermes-agent",
+              "en/clients/openclaw",
+              "en/clients/cherry-studio",
+              "en/clients/chatbox"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

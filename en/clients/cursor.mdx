@@ -1,0 +1,68 @@
+---
+title: "Cursor"
+description: "Use OAIBest API models in Cursor with Override OpenAI Base URL."
+---
+
+Cursor's custom endpoint uses OpenAI-compatible Chat Completions. Enter the key and address in the OpenAI settings, not the Anthropic ones.
+
+## Prerequisites
+
+- An OAIBest API key, written as `sk-xxxx` below.
+- The model ID you want to use (`MODEL_ID`).
+- Cursor installed and open.
+
+## Configure
+
+<Steps>
+  <Step title="Enter the key">
+    Open **Cursor Settings > Models** and find **API Keys**. Paste `sk-xxxx` into **OpenAI API Key**, turn on **Use OpenAI API Key**, and click **Save**.
+  </Step>
+  <Step title="Override the base URL">
+    Turn on **Override OpenAI Base URL** and enter:
+
+    ```text
+    https://api.oaibest.com/v1
+    ```
+
+    The address ends with `/v1`. Do not add `/chat/completions`.
+  </Step>
+  <Step title="Add the model">
+    Add a custom model in the model list on the **Models** page. Name it `MODEL_ID`, exactly as on the site. Cursor does not read the site's `/v1/models`.
+  </Step>
+  <Step title="Test">
+    Pick the model in the Chat or Agent model picker and send a short message.
+  </Step>
+</Steps>
+
+## Scope
+
+- Cursor forwards requests with a custom base URL through its own servers, so the address must be publicly reachable over HTTPS. `https://api.oaibest.com/v1` meets this requirement.
+- **Tab** completion, **Auto** model selection, and Cloud / Background Agents do not use the custom endpoint. They keep using Cursor's own models.
+- **Override OpenAI Base URL** is a global switch. While it is on, some built-in OpenAI models may also go to OAIBest API. Turn it off to go back to Cursor's built-in models.
+- Cursor may treat models whose names start with `claude-` as official Anthropic models and skip **Override OpenAI Base URL**. If requests for such a model do not reach OAIBest API, use a model ID that does not start with `claude-`.
+
+## Test with curl
+
+```bash
+curl https://api.oaibest.com/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer sk-xxxx" \
+  -d '{
+    "model": "MODEL_ID",
+    "messages": [{"role": "user", "content": "Introduce yourself in one sentence."}]
+  }'
+```
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="401, Invalid API key or Unauthorized">
+    The key is wrong, was copied with spaces, or is expired or disabled. Check it and click **Save** again.
+  </Accordion>
+  <Accordion title="404 or model not found">
+    The base URL is missing `/v1` or has an extra path, the custom model name does not match the site's model ID, or the key's group does not include the model. Check with the curl command above.
+  </Accordion>
+  <Accordion title="Chat works, Agent fails">
+    Agent mode sends tool calls, which need stronger API compatibility. Confirm Chat works first, then read the returned error.
+  </Accordion>
+</AccordionGroup>

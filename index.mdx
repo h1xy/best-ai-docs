@@ -1,0 +1,33 @@
+---
+title: "介绍"
+description: "OAIBest API 是基于 New API 的大模型接口服务，用一个令牌调用 OpenAI、Claude、Gemini 等格式的模型接口。"
+---
+
+OAIBest API（`https://api.oaibest.com`）基于开源项目 [New API](https://github.com/QuantumNous/new-api) 搭建。你只需要一个令牌，就可以用 OpenAI、Anthropic（Claude）和 Gemini 的原生接口格式调用站点上开通的模型，也可以把它接入 Claude Code、Codex、Cursor 等常用客户端和 Agent。
+
+## 接口地址
+
+不同协议使用的 Base URL 不同。填错 `/v1` 是接入失败最常见的原因。
+
+| 协议 | Base URL | 常见客户端 |
+| --- | --- | --- |
+| OpenAI 兼容（Chat Completions、Responses） | `https://api.oaibest.com/v1` | Codex、Cursor、OpenCode、Cline、Pi、Hermes Agent、OpenClaw |
+| Anthropic 原生（`/v1/messages`） | `https://api.oaibest.com` | Claude Code、Anthropic SDK |
+| Gemini 原生（`/v1beta/models/*`） | `https://api.oaibest.com` | Gemini CLI、Google Gen AI SDK |
+
+## 从这里开始
+
+<CardGroup cols={2}>
+  <Card title="快速开始" icon="rocket" href="/quickstart">
+    创建令牌，发出第一个 API 请求。
+  </Card>
+  <Card title="鉴权与 Base URL" icon="key" href="/api/authentication">
+    各协议的请求头和地址写法。
+  </Card>
+  <Card title="SDK 示例" icon="code" href="/api/sdk">
+    用 OpenAI、Anthropic、Google Gen AI SDK 调用。
+  </Card>
+  <Card title="客户端与 Agent 接入" icon="plug" href="/clients/overview">
+    Claude Code、Codex、Cursor、Pi、Magpie 等接入教程。
+  </Card>
+</CardGroup>

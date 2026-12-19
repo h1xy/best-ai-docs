@@ -1,0 +1,39 @@
+---
+title: "Errors and troubleshooting"
+description: "Common OAIBest API HTTP error codes, their causes and how to fix them."
+---
+
+When a request fails, test it on its own first with the curl command from the [Quickstart](/en/quickstart). If curl works but the client fails, the client's base URL or model ID is usually wrong.
+
+## Error codes
+
+| Status | Common cause | Fix |
+| --- | --- | --- |
+| `401` | The key is invalid, expired or disabled, or was copied with extra spaces | Check the key on the [Tokens page](https://api.oaibest.com/console/token) and copy it again |
+| `403` | Not enough quota on the key or account, or the key cannot use this model | Check the account balance, the key's quota and the key's model settings |
+| `404` | Wrong path, usually an extra or missing `/v1` in the base URL | Fix the address using [Authentication and base URLs](/en/api/authentication) |
+| `429` | Too many requests; rate limit reached | Lower concurrency and retry later |
+| `500` / `502` / `503` | The upstream service is temporarily unavailable | Retry later or switch to another model |
+
+## Model errors
+
+<AccordionGroup>
+  <Accordion title="No available channel for model xxx under group xxx">
+    The key's group does not include this model. Change the key's group on the [Tokens page](https://api.oaibest.com/console/token), or use a model that the group includes. The [pricing page](https://api.oaibest.com/pricing) and `/v1/models` show what is available.
+  </Accordion>
+  <Accordion title="model not found or model does not exist">
+    The `model` field does not match a model ID on the site. Check case, version and extra spaces. Do not rely on client aliases such as `sonnet` or `opus`.
+  </Accordion>
+  <Accordion title="Chat works, but tool calls or agent mode fail">
+    Agents send function calls (tools), which need stronger API compatibility. Confirm plain chat works first, then read the returned error. Some models only support one API format, such as only Responses or only Chat Completions; switch to a model that supports the format your client uses.
+  </Accordion>
+</AccordionGroup>
+
+## Base URL checklist
+
+| Address | When to use it |
+| --- | --- |
+| `https://api.oaibest.com/v1` | The client asks for an OpenAI base URL, or you use the OpenAI SDK |
+| `https://api.oaibest.com` | Claude Code, Anthropic SDK, Gemini CLI, Google Gen AI SDK, Cherry Studio, Chatbox |
+
+Do not put a full endpoint path (such as `/v1/chat/completions`) in the base URL. Clients append it themselves.

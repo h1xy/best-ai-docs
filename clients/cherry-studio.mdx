@@ -1,0 +1,62 @@
+---
+title: "Cherry Studio"
+description: "在 Cherry Studio 中通过内置的 New API 服务商使用 OAIBest API。"
+---
+
+Cherry Studio 内置了 New API 服务商类型。一个根地址可以同时对接 OpenAI Chat、OpenAI Responses、Anthropic Messages 和 Gemini 等协议。**API 地址只填根地址** `https://api.oaibest.com`，不要加 `/v1`，客户端会按协议自动补全路径。
+
+## 前提条件
+
+- 已创建 OAIBest API 令牌，下文用 `sk-xxxx` 表示。
+- 已确认要使用的模型 ID（`MODEL_ID`）。
+- 已安装并打开 [Cherry Studio](https://docs.cherry-ai.com)。
+
+## 配置
+
+<Steps>
+  <Step title="打开服务商设置">
+    打开 **设置 > 模型服务 > New API**。
+  </Step>
+  <Step title="填写密钥和地址">
+    - **API 密钥**：`sk-xxxx`
+    - **API 地址**：`https://api.oaibest.com`
+
+    不要写成 `https://api.oaibest.com/v1`，也不要粘贴完整接口路径。地址末尾也不要加 `#`。
+  </Step>
+  <Step title="添加模型">
+    点击获取模型列表，或手动添加模型。名称必须与站点模型 ID 完全一致。
+  </Step>
+  <Step title="检测并启用">
+    点击 **检测**，成功后打开右上角的启用开关。回到聊天页，切换到该模型，发送一条短消息测试。
+  </Step>
+</Steps>
+
+<Tip>
+接入 OAIBest API 时优先使用内置的 **New API** 服务商。使用自定义服务商时，协议类型和地址规则不同。
+</Tip>
+
+## 用 curl 验证
+
+```bash
+curl https://api.oaibest.com/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer sk-xxxx" \
+  -d '{
+    "model": "MODEL_ID",
+    "messages": [{"role": "user", "content": "你好，请用一句话介绍你自己。"}]
+  }'
+```
+
+## 常见问题
+
+<AccordionGroup>
+  <Accordion title="检测失败或 401">
+    令牌填错，或 API 地址与令牌不属于同一个站点。核对后重新检测。
+  </Accordion>
+  <Accordion title="404 或请求路径不对">
+    API 地址多写了 `/v1` 或完整路径，导致路径被重复拼接。只填根地址 `https://api.oaibest.com`。
+  </Accordion>
+  <Accordion title="部分协议的模型仍请求旧地址">
+    进入 New API 服务商设置，清空非默认协议里残留的旧地址后再检测。
+  </Accordion>
+</AccordionGroup>

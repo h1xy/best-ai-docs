@@ -1,0 +1,60 @@
+---
+title: "Chatbox"
+description: "在 Chatbox 中添加 OpenAI API compatible 提供商，使用 OAIBest API 的模型。"
+---
+
+Chatbox 的自定义提供商需要填写 **API Key** 和 **API Host**。**API Path** 一般留空，默认为 `/v1/chat/completions`。因此 API Host 填写根地址 `https://api.oaibest.com`，不要加 `/v1`。
+
+## 前提条件
+
+- 已创建 OAIBest API 令牌，下文用 `sk-xxxx` 表示。
+- 已确认要使用的模型 ID（`MODEL_ID`）。
+- 已安装并打开 Chatbox。
+
+## 配置
+
+<Steps>
+  <Step title="打开提供商设置">
+    点击侧栏的设置按钮，打开 **Model Provider**。
+  </Step>
+  <Step title="添加提供商">
+    点击底部的 **Add**，输入名称（例如 `OAIBest`），API 类型选择 **OpenAI API compatible**。
+  </Step>
+  <Step title="填写接口信息">
+    - **API Key**：`sk-xxxx`
+    - **API Host**：`https://api.oaibest.com`
+    - **API Path**：留空
+  </Step>
+  <Step title="添加模型">
+    至少添加一个模型，名称填写 `MODEL_ID`，必须与站点模型 ID 完全一致。能力选项按需勾选。
+  </Step>
+  <Step title="检查连接">
+    保存后点击 **Check**。连接成功后回到首页新建对话，选中该模型发送一条短消息。
+  </Step>
+</Steps>
+
+## 用 curl 验证
+
+```bash
+curl https://api.oaibest.com/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer sk-xxxx" \
+  -d '{
+    "model": "MODEL_ID",
+    "messages": [{"role": "user", "content": "你好，请用一句话介绍你自己。"}]
+  }'
+```
+
+## 常见问题
+
+<AccordionGroup>
+  <Accordion title="Check 失败或 401">
+    令牌填错，或 API Host 与令牌不属于同一个站点。核对后重新 Check。
+  </Accordion>
+  <Accordion title="404 或路径中出现重复的 /v1">
+    API Host 只填根地址 `https://api.oaibest.com`，并把 API Path 留空。
+  </Accordion>
+  <Accordion title="保存后聊天里看不到该模型">
+    确认提供商已保存且 Check 成功，再新建对话，在模型列表中选中它。
+  </Accordion>
+</AccordionGroup>

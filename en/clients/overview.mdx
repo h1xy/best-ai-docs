@@ -1,0 +1,33 @@
+---
+title: "Clients and agents overview"
+description: "Use OAIBest API in Claude Code, Codex, Cursor, Pi, Magpie and other clients and agents. The protocol and base URL each tool uses."
+---
+
+Each tool speaks a different API protocol, so the base URL differs too. Find your tool in the table below, then open its guide.
+
+| Tool | Type | Protocol | Base URL |
+| --- | --- | --- | --- |
+| [Claude Code](/en/clients/claude-code) | CLI agent | Anthropic Messages | `https://api.oaibest.com` |
+| [Codex CLI](/en/clients/codex) | CLI agent | OpenAI Responses | `https://api.oaibest.com/v1` |
+| [Cursor](/en/clients/cursor) | Editor | OpenAI Chat Completions | `https://api.oaibest.com/v1` |
+| [OpenCode](/en/clients/opencode) | CLI agent | OpenAI Chat Completions | `https://api.oaibest.com/v1` |
+| [Cline](/en/clients/cline) | Editor extension | OpenAI Chat Completions | `https://api.oaibest.com/v1` |
+| [Gemini CLI](/en/clients/gemini-cli) | CLI agent | Gemini native | `https://api.oaibest.com` |
+| [Pi](/en/clients/pi) | CLI agent | OpenAI / Anthropic / Gemini | `https://api.oaibest.com/v1` |
+| [Magpie](/en/clients/magpie) | Local gateway and agent config manager | OpenAI / Anthropic | `https://api.oaibest.com/v1` and `https://api.oaibest.com` |
+| [Hermes Agent](/en/clients/hermes-agent) | Agent | OpenAI Chat Completions | `https://api.oaibest.com/v1` |
+| [OpenClaw](/en/clients/openclaw) | Agent | OpenAI Chat Completions | `https://api.oaibest.com/v1` |
+| [Cherry Studio](/en/clients/cherry-studio) | Desktop chat client | New API (multi-protocol) | `https://api.oaibest.com` |
+| [Chatbox](/en/clients/chatbox) | Desktop chat client | OpenAI Chat Completions | `https://api.oaibest.com` |
+
+## Before you start
+
+Every guide assumes you have done the following:
+
+1. Created a key on the [Tokens page](https://api.oaibest.com/console/token) and copied the key that starts with `sk-`.
+2. Found the model ID you want on the [pricing page](https://api.oaibest.com/pricing) or through `/v1/models`, and checked that the key's group includes that model. The guides write the model ID as `MODEL_ID`.
+3. Confirmed the key and model work with the curl command in the [Quickstart](/en/quickstart) before configuring a client.
+
+<Tip>
+Using several agents? Manage them with [Magpie](/en/clients/magpie). Add OAIBest API to Magpie once, then pick a model for each agent without editing each config file by hand.
+</Tip>

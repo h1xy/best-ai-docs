@@ -1,0 +1,33 @@
+---
+title: "Introduction"
+description: "OAIBest API is an LLM API service built on New API. Use one key to call models through OpenAI, Claude and Gemini compatible endpoints."
+---
+
+OAIBest API (`https://api.oaibest.com`) is built on the open-source [New API](https://github.com/QuantumNous/new-api) project. With one API key you can call the models enabled on the site through the native OpenAI, Anthropic (Claude) and Gemini API formats. You can also connect it to clients and agents such as Claude Code, Codex and Cursor.
+
+## Base URLs
+
+Each protocol uses a different base URL. Adding or leaving out `/v1` in the wrong place is the most common setup mistake.
+
+| Protocol | Base URL | Typical clients |
+| --- | --- | --- |
+| OpenAI compatible (Chat Completions, Responses) | `https://api.oaibest.com/v1` | Codex, Cursor, OpenCode, Cline, Pi, Hermes Agent, OpenClaw |
+| Anthropic native (`/v1/messages`) | `https://api.oaibest.com` | Claude Code, Anthropic SDK |
+| Gemini native (`/v1beta/models/*`) | `https://api.oaibest.com` | Gemini CLI, Google Gen AI SDK |
+
+## Start here
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/en/quickstart">
+    Create an API key and send your first request.
+  </Card>
+  <Card title="Authentication and base URLs" icon="key" href="/en/api/authentication">
+    Headers and base URLs for each protocol.
+  </Card>
+  <Card title="SDK examples" icon="code" href="/en/api/sdk">
+    Call the API with the OpenAI, Anthropic and Google Gen AI SDKs.
+  </Card>
+  <Card title="Clients and agents" icon="plug" href="/en/clients/overview">
+    Set up Claude Code, Codex, Cursor, Pi, Magpie and more.
+  </Card>
+</CardGroup>

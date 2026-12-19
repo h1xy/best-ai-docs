@@ -1,0 +1,114 @@
+---
+title: "SDK examples"
+description: "Example code for calling OAIBest API with the official OpenAI, Anthropic and Google Gen AI SDKs."
+---
+
+The official SDKs need two changes: the base URL and the API key. The examples below read the key from `OAIBEST_API_KEY`. Replace `MODEL_ID` with a model ID from the site.
+
+## OpenAI SDK
+
+Set the base URL to `https://api.oaibest.com/v1`.
+
+<CodeGroup>
+
+```python Python
+# pip install openai
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ["OAIBEST_API_KEY"],
+    base_url="https://api.oaibest.com/v1",
+)
+
+resp = client.chat.completions.create(
+    model="MODEL_ID",
+    messages=[{"role": "user", "content": "Introduce yourself in one sentence."}],
+)
+print(resp.choices[0].message.content)
+```
+
+```javascript Node.js
+// npm install openai
+import OpenAI from "openai";
+
+const client = new OpenAI({
+  apiKey: process.env.OAIBEST_API_KEY,
+  baseURL: "https://api.oaibest.com/v1",
+});
+
+const resp = await client.chat.completions.create({
+  model: "MODEL_ID",
+  messages: [{ role: "user", content: "Introduce yourself in one sentence." }],
+});
+console.log(resp.choices[0].message.content);
+```
+
+</CodeGroup>
+
+### Responses API
+
+```python
+resp = client.responses.create(
+    model="MODEL_ID",
+    input="Introduce yourself in one sentence.",
+)
+print(resp.output_text)
+```
+
+### Streaming
+
+```python
+stream = client.chat.completions.create(
+    model="MODEL_ID",
+    messages=[{"role": "user", "content": "Write a four-line poem."}],
+    stream=True,
+)
+for chunk in stream:
+    if chunk.choices and chunk.choices[0].delta.content:
+        print(chunk.choices[0].delta.content, end="", flush=True)
+```
+
+## Anthropic SDK
+
+Set the base URL to the root `https://api.oaibest.com`, without `/v1`.
+
+```python
+# pip install anthropic
+import os
+import anthropic
+
+client = anthropic.Anthropic(
+    api_key=os.environ["OAIBEST_API_KEY"],
+    base_url="https://api.oaibest.com",
+)
+
+message = client.messages.create(
+    model="MODEL_ID",
+    max_tokens=1024,
+    messages=[{"role": "user", "content": "Introduce yourself in one sentence."}],
+)
+print(message.content[0].text)
+```
+
+## Google Gen AI SDK
+
+Set the base URL to the root `https://api.oaibest.com`, without `/v1beta`.
+
+```python
+# pip install google-genai
+import os
+from google import genai
+from google.genai import types
+
+client = genai.Client(
+    api_key=os.environ["OAIBEST_API_KEY"],
+    http_options=types.HttpOptions(base_url="https://api.oaibest.com"),
+)
+
+resp = client.models.generate_content(
+    model="MODEL_ID",
+    contents="Introduce yourself in one sentence.",
+)
+print(resp.text)
+```

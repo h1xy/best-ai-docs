@@ -1,0 +1,152 @@
+---
+title: "Pi"
+description: "在 Pi 编程 Agent 的 models.json 中添加 OAIBest API 作为自定义 provider，并设为默认模型。"
+---
+
+[Pi](https://pi.dev) 是一个开源、轻量的终端编程 Agent。它从 `~/.pi/agent/models.json` 读取自定义 provider，并且每个模型可以使用不同的接口协议。本文把 OAIBest API 添加为一个 provider。
+
+## 前提条件
+
+- 已创建 OAIBest API 令牌，下文用 `sk-xxxx` 表示。
+- 已确认要使用的模型 ID（`MODEL_ID`），并确认模型支持工具调用。Pi 的读写文件和执行命令都依赖工具调用。
+- 已安装 Pi，可以在终端运行 `pi`。安装方法见 [Pi 官方文档](https://docs.pi.dev/latest/quickstart)，例如：
+
+  ```bash
+  npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+  pi --version
+  ```
+
+## 配置
+
+<Steps>
+  <Step title="把令牌放进环境变量">
+    ```bash
+    export OAIBEST_API_KEY="sk-xxxx"
+    ```
+
+    Pi 的 `apiKey` 字段支持 `$NAME` 写法，从环境变量读取令牌，令牌本身不会写进文件。
+  </Step>
+  <Step title="添加 provider">
+    创建或编辑 `~/.pi/agent/models.json`：
+
+    ```json ~/.pi/agent/models.json
+    {
+      "$schema": "https://pi.dev/schemas/models.schema.json",
+      "providers": {
+        "oaibest": {
+          "name": "OAIBest",
+          "baseUrl": "https://api.oaibest.com/v1",
+          "api": "openai-completions",
+          "apiKey": "$OAIBEST_API_KEY",
+          "models": [
+            {
+              "id": "MODEL_ID",
+              "contextWindow": 128000,
+              "maxTokens": 16384
+            }
+          ]
+        }
+      }
+    }
+    ```
+
+    - `providers` 下的键 `oaibest` 是 provider ID，模型引用写作 `oaibest/MODEL_ID`。
+    - 新 provider 必须同时有 `baseUrl` 和 `api`。`openai-completions` 表示走 OpenAI Chat Completions。
+    - `models[].id` 必须与站点模型 ID 完全一致，并且要写成带 `id` 的对象。
+    - `contextWindow` 和 `maxTokens` 按模型实际能力填写。不填时 Pi 默认上下文为 128000、最大输出为 16384。
+  </Step>
+  <Step title="设为默认模型（可选）">
+    在 `~/.pi/agent/settings.json` 中设置启动时使用的 provider 和模型：
+
+    ```json ~/.pi/agent/settings.json
+    {
+      "defaultProvider": "oaibest",
+      "defaultModel": "MODEL_ID"
+    }
+    ```
+  </Step>
+  <Step title="启动 Pi">
+    在项目目录中运行：
+
+    ```bash
+    pi
+    ```
+
+    在会话中运行 `/model` 搜索并切换模型，在模型上按 `Ctrl+S` 可以设为新会话的默认模型。打开 `/model` 时 Pi 会重新加载 `models.json`。
+
+    也可以在命令行直接指定模型：
+
+    ```bash
+    pi --model oaibest/MODEL_ID
+    pi -p --model oaibest/MODEL_ID "解释一下这个仓库的结构。"
+    ```
+  </Step>
+</Steps>
+
+## 按模型选择协议
+
+同一个 provider 下，每个模型都可以用 `api` 和 `baseUrl` 覆盖 provider 的设置。OAIBest API 同时支持 Chat Completions、Responses 和 Anthropic Messages，可以让不同模型走各自的原生协议：
+
+```json ~/.pi/agent/models.json
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "oaibest": {
+      "name": "OAIBest",
+      "baseUrl": "https://api.oaibest.com/v1",
+      "api": "openai-completions",
+      "apiKey": "$OAIBEST_API_KEY",
+      "models": [
+        {
+          "id": "GPT_MODEL_ID",
+          "api": "openai-responses",
+          "reasoning": true
+        },
+        {
+          "id": "CLAUDE_MODEL_ID",
+          "api": "anthropic-messages",
+          "baseUrl": "https://api.oaibest.com",
+          "reasoning": true
+        },
+        {
+          "id": "OTHER_MODEL_ID"
+        }
+      ]
+    }
+  }
+}
+```
+
+- 走 `anthropic-messages` 的模型，`baseUrl` 填根地址 `https://api.oaibest.com`，不带 `/v1`。
+- 支持思考的模型设置 `"reasoning": true`，之后可以用 `/thinking` 选择思考强度。
+
+## 用 curl 验证
+
+```bash
+curl https://api.oaibest.com/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $OAIBEST_API_KEY" \
+  -d '{
+    "model": "MODEL_ID",
+    "messages": [{"role": "user", "content": "你好，请用一句话介绍你自己。"}]
+  }'
+```
+
+## 常见问题
+
+<AccordionGroup>
+  <Accordion title="/model 里看不到自定义模型">
+    Pi 只显示有可用凭证的 provider 的模型。确认启动 `pi` 的终端里已经设置 `OAIBEST_API_KEY`，并且 `apiKey` 写成 `"$OAIBEST_API_KEY"`。
+  </Accordion>
+  <Accordion title="Pi 拒绝加载 provider">
+    新 provider 缺少 `baseUrl` 或 `api`，或 `models` 写成了字符串数组。每个模型必须是 `{"id": "..."}` 形式的对象。在文件开头加上 `$schema`，编辑器可以帮你检查格式。
+  </Accordion>
+  <Accordion title="404 或模型不存在">
+    `openai-completions` 和 `openai-responses` 的 `baseUrl` 要以 `/v1` 结尾；`anthropic-messages` 的 `baseUrl` 用根地址。`id` 必须与站点模型 ID 完全一致。
+  </Accordion>
+  <Accordion title="思考模型报错：不支持 developer 角色">
+    Pi 会用 `developer` 角色给思考模型发送系统提示，部分模型不接受。在该模型条目中加上 `"compat": {"supportsDeveloperRole": false}`。
+  </Accordion>
+</AccordionGroup>
+
+字段的完整说明见 [Pi Models Configuration](https://docs.pi.dev/latest/models-configuration)。
