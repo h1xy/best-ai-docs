@@ -1,0 +1,22 @@
+---
+title: "API reference"
+description: "Reference for the OAIBest API AI model endpoints: chat, images, audio, video, embeddings, rerank, moderation and realtime, with an in-page playground."
+---
+
+This section lists the AI model endpoints OAIBest API serves. On each endpoint page you can enter your key and send a test request. The server is `https://api.oaibest.com`.
+
+- Authentication: every endpoint accepts `Authorization: Bearer sk-xxxx`. The Claude and Gemini native formats also accept their own headers; see [Authentication and base URLs](/en/api/authentication).
+- Model IDs: `model` must match a model ID on the site exactly. Look them up with [List models](/en/api-reference/models/list/listmodels).
+- Billing: requests sent from the playground call real models and use your quota.
+
+| Category | Contents |
+| --- | --- |
+| Chat | OpenAI Chat Completions and Responses, Claude Messages, Gemini generateContent |
+| Completions | OpenAI Completions (legacy text completion) |
+| Images | OpenAI Images, Gemini image generation, Qwen images |
+| Audio | Text-to-speech, transcription, translation, Gemini audio understanding |
+| Videos | Generic video tasks, Sora, Kling and Jimeng formats |
+| Embeddings, rerank, moderation | `/v1/embeddings`, `/v1/rerank`, `/v1/moderations` |
+| Realtime | `/v1/realtime` (WebSocket) |
+
+For polling async tasks such as video, see [Async tasks and downloads](/en/api/async-tasks).

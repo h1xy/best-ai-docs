@@ -1,0 +1,47 @@
+---
+title: "完成对象"
+description: "OpenAI 兼容 Chat Completions 接口返回的完成对象字段说明和示例。"
+---
+
+调用 `/v1/chat/completions`（非流式）时，接口返回一个完成对象。
+
+| 参数 | 类型 | 描述 |
+| --- | --- | --- |
+| `id` | string | 完成的唯一标识符 |
+| `object` | string | 对象类型，Chat Completions 为 `chat.completion` |
+| `created` | integer | 创建完成的 Unix 时间戳（秒） |
+| `model` | string | 用于完成的模型 |
+| `choices` | array | 模型生成的完成选项列表 |
+| `choices[].message` | object | 模型回复，包含 `role` 和 `content` |
+| `choices[].finish_reason` | string | 结束原因，例如 `stop` 表示正常结束，`length` 表示达到最大输出长度 |
+| `system_fingerprint` | string | 模型运行的后端配置指纹 |
+| `usage` | object | 本次请求的用量统计 |
+| `usage.prompt_tokens` | integer | 输入的 token 数 |
+| `usage.completion_tokens` | integer | 生成的 token 数 |
+| `usage.total_tokens` | integer | 总 token 数（输入加生成） |
+
+```json
+{
+  "id": "chatcmpl-AFNKwYwdb3KmPV3MT7yT0TBylkuH5",
+  "object": "chat.completion",
+  "created": 1728227990,
+  "model": "gpt-6.2-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "This is a test!"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 13,
+    "completion_tokens": 5,
+    "total_tokens": 18
+  },
+  "system_fingerprint": "fp_67802d9a6d"
+}
+```

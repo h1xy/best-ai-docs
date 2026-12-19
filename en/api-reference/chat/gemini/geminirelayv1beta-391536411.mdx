@@ -1,0 +1,7 @@
+---
+title: "Gemini Media Recognition"
+description: "Gemini Image, PDF, Audio, Video Recognition Request"
+openapi: "openapi/post-v1beta-models-model-generatecontent-geminirelayv1beta-391536411-391536411.json POST /v1beta/models/{model}:generateContent"
+---
+
+⚠️Note: Native Gemini format requests support passing media via inlineData (base64) or fileData.fileUri (a publicly accessible URL, YouTube links included). Accessibility of file URIs uploaded via the Gemini File API depends on the permissions of the upstream channel key, so the use of a publicly accessible URL is recommended. When an OpenAI format (chat/completions) request is converted to Gemini, media is uniformly downloaded and passed as inlineData (base64).

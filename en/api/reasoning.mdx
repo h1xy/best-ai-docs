@@ -1,0 +1,58 @@
+---
+title: "Thinking and reasoning parameters"
+description: "Cheat sheet of the parameters that turn on and tune model thinking (reasoning) in the OpenAI, Claude, Gemini, DeepSeek and GLM API formats."
+---
+
+Each API format controls thinking effort with different parameters. The table lists common settings. The values a model accepts depend on the model.
+
+| API | Parameter | Values | Notes |
+| --- | --- | --- | --- |
+| OpenAI Chat Completions | `reasoning_effort` | `none` / `minimal` / `low` / `medium` / `high` / `xhigh` / `max` (per model) | Models support different values; some do not accept `none` |
+| OpenAI Responses | `reasoning.effort` and `reasoning.summary` | effort as above; summary `auto` / `concise` / `detailed` | When effort is not `none`, do not send `temperature` or `top_p` |
+| Claude native | `thinking: {"type": "adaptive"}` and `output_config.effort` | `low` / `medium` / `high` / `xhigh` / `max` | Claude 5.x no longer accepts `type: enabled` with `budget_tokens` |
+| Gemini native | `generationConfig.thinkingConfig.thinkingLevel` | `low` / `medium` / `high` | Gemini 2.5 models use `thinkingBudget` |
+| DeepSeek V4 | `thinking: {"type": ...}` and `reasoning_effort` | `enabled` / `disabled`; `low` / `high` / `max` | |
+| GLM-5.3 | `thinking: {"type": "enabled"}` and `reasoning_effort` | `low` / `high` / `max` (default `max`) | Cannot be `disabled` |
+
+## Examples
+
+<CodeGroup>
+
+```json OpenAI Chat Completions
+{
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "high",
+  "messages": [{"role": "user", "content": "Prove that the square root of 2 is irrational."}]
+}
+```
+
+```json OpenAI Responses
+{
+  "model": "gpt-6.2-sol",
+  "reasoning": {"effort": "medium", "summary": "auto"},
+  "input": "Prove that the square root of 2 is irrational."
+}
+```
+
+```json Claude native
+{
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4096,
+  "thinking": {"type": "adaptive"},
+  "output_config": {"effort": "high"},
+  "messages": [{"role": "user", "content": "Prove that the square root of 2 is irrational."}]
+}
+```
+
+```json Gemini native
+{
+  "contents": [{"role": "user", "parts": [{"text": "Prove that the square root of 2 is irrational."}]}],
+  "generationConfig": {
+    "thinkingConfig": {"thinkingLevel": "high"}
+  }
+}
+```
+
+</CodeGroup>
+
+The model IDs are examples. Replace them with models from the [pricing page](https://api.oaibest.com/pricing) or `/v1/models`. See the [API reference](/en/api-reference/introduction) for every field.
