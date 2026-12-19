@@ -1,0 +1,74 @@
+---
+title: "Codex CLI"
+description: "在 OpenAI Codex CLI 中添加自定义 provider，通过 Responses 接口使用 OAIBest API。"
+---
+
+Codex 通过 Responses 接口发送请求，地址为 `{base_url}/responses`。因此 `base_url` 填写 `https://api.oaibest.com/v1`，最终请求路径为 `https://api.oaibest.com/v1/responses`。
+
+## 前提条件
+
+- 已创建 OAIBest API 令牌，下文用 `sk-xxxx` 表示。
+- 已确认要使用的模型 ID（`MODEL_ID`），且该模型支持 Responses 接口。
+- 已安装 Codex CLI，可以在终端运行 `codex`。
+
+## 配置
+
+<Steps>
+  <Step title="把令牌放进环境变量">
+    ```bash
+    export OAIBEST_API_KEY="sk-xxxx"
+    ```
+
+    可以把这一行写进 `~/.bashrc` 或 `~/.zshrc`，长期生效。
+  </Step>
+  <Step title="添加自定义 provider">
+    编辑 `~/.codex/config.toml`：
+
+    ```toml ~/.codex/config.toml
+    model = "MODEL_ID"
+    model_provider = "oaibest"
+
+    [model_providers.oaibest]
+    name = "OAIBest"
+    base_url = "https://api.oaibest.com/v1"
+    env_key = "OAIBEST_API_KEY"
+    wire_api = "responses"
+    ```
+
+    `env_key` 填写的是环境变量名，不是令牌本身。`openai`、`ollama`、`lmstudio` 是内置 provider ID，不能使用。
+  </Step>
+  <Step title="启动 Codex">
+    在同一个终端运行 `codex`，确认当前模型为 `MODEL_ID`，发送一条短消息测试。
+  </Step>
+</Steps>
+
+Codex IDE 扩展与 CLI 共用同一份配置，可以通过齿轮图标进入 **Codex Settings > Open config.toml** 编辑。
+
+## 用 curl 验证
+
+```bash
+curl https://api.oaibest.com/v1/responses \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $OAIBEST_API_KEY" \
+  -d '{
+    "model": "MODEL_ID",
+    "input": "你好，请用一句话介绍你自己。"
+  }'
+```
+
+## 常见问题
+
+<AccordionGroup>
+  <Accordion title="401 或 Unauthorized">
+    环境变量 `OAIBEST_API_KEY` 没有设置，或与 `env_key` 的名称不一致。在启动 `codex` 的终端里运行 `echo $OAIBEST_API_KEY` 检查。
+  </Accordion>
+  <Accordion title="404 或找不到 /responses">
+    `base_url` 漏了 `/v1`，或多写了 `/responses`。正确值是 `https://api.oaibest.com/v1`。
+  </Accordion>
+  <Accordion title="模型不存在，或 Responses 接口报错">
+    Codex 只走 Responses 接口。只支持 `/v1/chat/completions` 的模型无法这样使用。先用上面的 curl 确认该模型在 `/v1/responses` 上可用。
+  </Accordion>
+  <Accordion title="配置不生效">
+    确认编辑的是 `~/.codex/config.toml`，TOML 格式正确，且 `model_provider` 的值与 `[model_providers.oaibest]` 中的 ID 一致。修改后重新启动 `codex`。
+  </Accordion>
+</AccordionGroup>

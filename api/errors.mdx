@@ -1,0 +1,39 @@
+---
+title: "常见错误与排查"
+description: "OAIBest API 常见的 HTTP 错误码、错误原因和排查步骤。"
+---
+
+遇到错误时，先用 [快速开始](/quickstart) 里的 curl 命令单独测试。curl 能成功而客户端失败，通常是客户端里的 Base URL 或模型 ID 填错了。
+
+## 错误码速查
+
+| 状态码 | 常见原因 | 处理方法 |
+| --- | --- | --- |
+| `401` | 令牌无效、已过期、已禁用，或复制时带了空格 | 在 [令牌页面](https://api.oaibest.com/console/token) 检查令牌状态，重新复制 |
+| `403` | 令牌或账户额度不足，或令牌无权访问该模型 | 检查账户余额、令牌额度和令牌可用模型设置 |
+| `404` | 请求路径错误，通常是 Base URL 多写或漏写了 `/v1` | 对照 [鉴权与 Base URL](/api/authentication) 修正地址 |
+| `429` | 请求过于频繁，触发限流 | 降低并发，稍后重试 |
+| `500` / `502` / `503` | 上游服务暂时不可用 | 稍后重试，或换用其他模型 |
+
+## 模型相关错误
+
+<AccordionGroup>
+  <Accordion title="No available channel for model xxx under group xxx">
+    令牌所在分组没有开通该模型。在 [令牌页面](https://api.oaibest.com/console/token) 修改令牌分组，或换用该分组已开通的模型。可用模型以 [模型定价页](https://api.oaibest.com/pricing) 和 `/v1/models` 的返回为准。
+  </Accordion>
+  <Accordion title="model not found 或 model does not exist">
+    `model` 字段与站点模型 ID 不一致。检查大小写、版本号和多余空格。不要只填写客户端里的别名，例如 `sonnet`、`opus`。
+  </Accordion>
+  <Accordion title="对话可以，工具调用或 Agent 模式失败">
+    Agent 会发送函数调用（tools），对接口兼容性要求更高。先确认普通对话可用，再检查返回的错误信息。部分模型只支持特定接口格式，例如只支持 Responses 或只支持 Chat Completions，可以换用支持对应格式的模型。
+  </Accordion>
+</AccordionGroup>
+
+## Base URL 自查
+
+| 你填写的地址 | 适用场景 |
+| --- | --- |
+| `https://api.oaibest.com/v1` | 客户端要求 OpenAI Base URL，或使用 OpenAI SDK |
+| `https://api.oaibest.com` | Claude Code、Anthropic SDK、Gemini CLI、Google Gen AI SDK、Cherry Studio、Chatbox |
+
+不要把完整接口路径（例如 `/v1/chat/completions`）填进 Base URL，客户端会自动拼接。

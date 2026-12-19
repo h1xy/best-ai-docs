@@ -1,0 +1,103 @@
+---
+title: "Magpie"
+description: "Add OAIBest API to Magpie as a custom provider, then pick models for Claude Code, Codex, Pi and other agents from one place."
+---
+
+[Magpie](https://usemagpie.ai) is an open-source (MIT) local model gateway and agent config manager. It runs a gateway on your machine (`127.0.0.1:3425` by default) that speaks the OpenAI, Anthropic and Gemini APIs and translates between them. Add OAIBest API to Magpie once, then pick a model for Claude Code, Codex, Gemini CLI, OpenCode, Pi, Hermes Agent and other tools on the Agents page. Magpie rewrites each tool's config for you.
+
+If you only use one tool, configure it directly with its guide. You do not need Magpie.
+
+## Prerequisites
+
+- An OAIBest API key, written as `sk-xxxx` below.
+- Magpie downloaded and installed from [usemagpie.ai](https://usemagpie.ai) (macOS, Windows and Linux).
+- A backup of the configs of tools Magpie will manage, such as `~/.claude/settings.json` and `~/.codex/config.toml`.
+
+## Add OAIBest API
+
+<Tabs>
+  <Tab title="App">
+    <Steps>
+      <Step title="Open the add sheet">
+        Open the **Providers** tab, click **＋ Add provider**, and choose **Custom**.
+      </Step>
+      <Step title="Enter the endpoint details">
+        | Field | Value |
+        | --- | --- |
+        | Name | `OAIBest` |
+        | OpenAI compatible base URL | `https://api.oaibest.com/v1` |
+        | Anthropic compatible base URL | `https://api.oaibest.com` (without `/v1`) |
+        | Key | `sk-xxxx` |
+
+        Fill in both addresses. Each agent uses the protocol it speaks natively, and Magpie translates for the rest.
+      </Step>
+      <Step title="Choose models and test">
+        After you save, Magpie asks OAIBest API which models it serves. Open the provider's row, choose which models agents can see, and click **Test**.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="CLI">
+    ```bash
+    magpie provider add "OAIBest" url=https://api.oaibest.com/v1 anthropic=https://api.oaibest.com key=sk-xxxx
+    magpie provider test "OAIBest"
+    ```
+
+    `magpie provider test` sends one tiny request per API and shows the latency.
+  </Tab>
+</Tabs>
+
+<Note>
+Give the Anthropic address too. Magpie sends Claude models to the Anthropic Messages API, which keeps prompt caching (`cache_control`) and thinking intact.
+</Note>
+
+Magpie stores keys in `~/.config/magpie/providers.json`, readable only by you. It never reads keys from your shell environment.
+
+## Pick a model for each agent
+
+<Steps>
+  <Step title="Open the Agents tab">
+    The Agents tab has one row for each agent installed or configured on your machine, with the model it uses.
+  </Step>
+  <Step title="Pick a model">
+    Click an agent's model and choose one under the OAIBest provider. Models are named `provider/model`. You can also type a model ID that is not listed.
+  </Step>
+  <Step title="Start a new session">
+    Agents read their config when they start. Restart the agent or start a new session to use the new model.
+  </Step>
+</Steps>
+
+## Optional settings
+
+Count usage at OAIBest API's real prices. The four numbers are input, output, cache read and cache write prices in USD per million tokens. Replace them with the prices on the [pricing page](https://api.oaibest.com/pricing), and use the provider name Magpie shows:
+
+```bash
+magpie model price "OAIBest/MODEL_ID" INPUT,OUTPUT,CACHE_READ,CACHE_WRITE
+```
+
+Refresh the model list on a schedule and expose new models that match a pattern:
+
+```bash
+magpie provider refresh-every "OAIBest" 6h
+magpie provider auto-include "OAIBest" 'gpt-*' 're:claude-.*'
+```
+
+In zsh, quote arguments that contain `*`.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Test fails or returns 401">
+    The key is wrong or no longer valid. Check it on the [Tokens page](https://api.oaibest.com/console/token), then update the key in Magpie.
+  </Accordion>
+  <Accordion title="404, or one protocol fails">
+    The OpenAI address must end with `/v1`. The Anthropic address is only the root `https://api.oaibest.com`.
+  </Accordion>
+  <Accordion title="A model is missing from the list">
+    Magpie lists the models your key can use. Check that the key's group includes the model, or type the model ID in the picker.
+  </Accordion>
+  <Accordion title="The agent still uses the old model">
+    Agents only read their config at startup. Restart the agent or start a new session.
+  </Accordion>
+</AccordionGroup>
+
+See the [Magpie docs](https://usemagpie.ai/docs/start) for more.

@@ -1,0 +1,86 @@
+---
+title: "快速开始"
+description: "在 OAIBest API 控制台创建令牌，查看可用模型，并用 curl 发出第一个请求。"
+---
+
+本页带你完成三件事：创建令牌、确认可用模型、发出第一个请求。
+
+## 前提条件
+
+- 已在 [OAIBest API](https://api.oaibest.com) 注册并登录账号。
+- 账户有可用额度。
+- 本机可以运行 `curl`。
+
+<Steps>
+  <Step title="创建令牌">
+    打开控制台的 [令牌页面](https://api.oaibest.com/console/token)，点击 **添加令牌**。按需设置名称、额度、过期时间和分组，然后保存并复制以 `sk-` 开头的令牌。
+
+    令牌的分组决定它能调用哪些模型。如果某个模型调用失败，先确认令牌所在分组已开通该模型。
+
+    <Warning>
+    令牌等同于密码。不要把它写进会提交到 Git 的文件，也不要在截图或聊天中分享。
+    </Warning>
+  </Step>
+  <Step title="保存令牌到环境变量">
+    下文示例都从环境变量 `OAIBEST_API_KEY` 读取令牌。
+
+    ```bash
+    export OAIBEST_API_KEY="sk-你的令牌"
+    ```
+
+    在 Windows PowerShell 中：
+
+    ```powershell
+    $env:OAIBEST_API_KEY = "sk-你的令牌"
+    ```
+  </Step>
+  <Step title="查看可用模型">
+    调用模型列表接口，确认令牌有效，并找到要使用的模型 ID。你也可以在 [模型定价页](https://api.oaibest.com/pricing) 查看。
+
+    ```bash
+    curl https://api.oaibest.com/v1/models \
+      -H "Authorization: Bearer $OAIBEST_API_KEY"
+    ```
+
+    返回的 `data[].id` 就是可以填写到 `model` 字段和各个客户端里的模型 ID。下文用 `MODEL_ID` 表示，请替换成真实值。
+  </Step>
+  <Step title="发出第一个请求">
+    ```bash
+    curl https://api.oaibest.com/v1/chat/completions \
+      -H "Content-Type: application/json" \
+      -H "Authorization: Bearer $OAIBEST_API_KEY" \
+      -d '{
+        "model": "MODEL_ID",
+        "messages": [
+          {"role": "user", "content": "Say this is a test!"}
+        ]
+      }'
+    ```
+
+    返回结果类似：
+
+    ```json
+    {
+      "id": "chatcmpl-xxxx",
+      "object": "chat.completion",
+      "model": "MODEL_ID",
+      "choices": [
+        {
+          "index": 0,
+          "message": {"role": "assistant", "content": "This is a test!"},
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {"prompt_tokens": 13, "completion_tokens": 5, "total_tokens": 18}
+    }
+    ```
+
+    `finish_reason` 为 `stop` 表示模型已经输出完整回复。
+  </Step>
+</Steps>
+
+## 下一步
+
+- 想在代码里调用：参考 [SDK 示例](/api/sdk)。
+- 想在工具里使用：参考 [客户端与 Agent 接入](/clients/overview)。
+- 请求报错：参考 [常见错误与排查](/api/errors)。

@@ -1,0 +1,69 @@
+---
+title: "Authentication and base URLs"
+description: "Base URLs, authentication headers and endpoint paths for each OAIBest API protocol."
+---
+
+OAIBest API serves three API formats: OpenAI compatible, Anthropic native and Gemini native. All three use the same API key. They differ in base URL and headers.
+
+## Base URLs
+
+| Protocol | Base URL | Example full path |
+| --- | --- | --- |
+| OpenAI Chat Completions | `https://api.oaibest.com/v1` | `https://api.oaibest.com/v1/chat/completions` |
+| OpenAI Responses | `https://api.oaibest.com/v1` | `https://api.oaibest.com/v1/responses` |
+| Anthropic Messages | `https://api.oaibest.com` | `https://api.oaibest.com/v1/messages` |
+| Gemini native | `https://api.oaibest.com` | `https://api.oaibest.com/v1beta/models/MODEL_ID:generateContent` |
+| Model list | `https://api.oaibest.com/v1` | `https://api.oaibest.com/v1/models` |
+
+<Tip>
+Rule of thumb: when a client asks for an "OpenAI base URL", end it with `/v1`. When a client asks for an Anthropic or Gemini address, enter only the root `https://api.oaibest.com`. The client appends `/v1/messages` or `/v1beta/...` itself.
+</Tip>
+
+## Authentication
+
+| API format | Headers | Paths |
+| --- | --- | --- |
+| OpenAI (default) | `Authorization: Bearer sk-xxxx` | All `/v1/*` endpoints |
+| Anthropic native | `x-api-key: sk-xxxx` and `anthropic-version: 2023-06-01` (Bearer also accepted) | `/v1/messages` |
+| Gemini native | `x-goog-api-key: sk-xxxx` or query parameter `?key=sk-xxxx` (Bearer also accepted) | `/v1beta/models/*` |
+
+## Request examples
+
+<CodeGroup>
+
+```bash OpenAI
+curl https://api.oaibest.com/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $OAIBEST_API_KEY" \
+  -d '{
+    "model": "MODEL_ID",
+    "messages": [{"role": "user", "content": "Hello"}]
+  }'
+```
+
+```bash Anthropic
+curl https://api.oaibest.com/v1/messages \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: $OAIBEST_API_KEY" \
+  -H "anthropic-version: 2023-06-01" \
+  -d '{
+    "model": "MODEL_ID",
+    "max_tokens": 256,
+    "messages": [{"role": "user", "content": "Hello"}]
+  }'
+```
+
+```bash Gemini
+curl "https://api.oaibest.com/v1beta/models/MODEL_ID:generateContent" \
+  -H "Content-Type: application/json" \
+  -H "x-goog-api-key: $OAIBEST_API_KEY" \
+  -d '{
+    "contents": [{"role": "user", "parts": [{"text": "Hello"}]}]
+  }'
+```
+
+</CodeGroup>
+
+## Model IDs
+
+The `model` field must match a model ID on the site exactly, including case and version. Check it with the model list endpoint from the [Quickstart](/en/quickstart) or on the [pricing page](https://api.oaibest.com/pricing). Model aliases inside clients (such as `sonnet` or `opus` in Claude Code) may resolve to official IDs that the site does not offer, so enter the full model ID.

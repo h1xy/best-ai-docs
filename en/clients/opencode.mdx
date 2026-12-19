@@ -1,0 +1,84 @@
+---
+title: "OpenCode"
+description: "Add an OpenAI-compatible custom provider to OpenCode to use OAIBest API models."
+---
+
+OpenCode declares custom providers in its config file. For the OpenAI-compatible API, set `baseURL` to `https://api.oaibest.com/v1`.
+
+## Prerequisites
+
+- An OAIBest API key, written as `sk-xxxx` below.
+- A model ID (`MODEL_ID`) that supports the OpenAI-compatible API.
+- OpenCode installed, so you can run `opencode` in a terminal.
+
+## Configure
+
+Set an environment variable first. Do not write the key into the config file:
+
+```bash
+export OAIBEST_API_KEY="sk-xxxx"
+```
+
+Then edit the user config `~/.config/opencode/opencode.jsonc` (`opencode.json` also works):
+
+```json ~/.config/opencode/opencode.jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "oaibest/MODEL_ID",
+  "providers": {
+    "oaibest": {
+      "name": "OAIBest",
+      "env": ["OAIBEST_API_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://api.oaibest.com/v1",
+        "apiKey": "{env:OAIBEST_API_KEY}"
+      },
+      "models": {
+        "MODEL_ID": {
+          "name": "MODEL_ID"
+        }
+      }
+    }
+  }
+}
+```
+
+- The key `oaibest` under `providers` is the provider ID. The model picker shows `oaibest/MODEL_ID`.
+- Each key in `models` must match a model ID on the site exactly. OpenCode does not discover the site's models, so declare each one.
+- To override per project, add another `opencode.jsonc` in the project root or in `.opencode/`.
+
+Save, start `opencode`, select `oaibest/MODEL_ID` with `/models`, and send a short message.
+
+<Note>
+This config uses Chat Completions. If a model only supports `/v1/responses`, switch to the matching Responses package from the OpenCode docs.
+</Note>
+
+## Test with curl
+
+```bash
+curl https://api.oaibest.com/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $OAIBEST_API_KEY" \
+  -d '{
+    "model": "MODEL_ID",
+    "messages": [{"role": "user", "content": "Introduce yourself in one sentence."}]
+  }'
+```
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="401 or no credentials">
+    `OAIBEST_API_KEY` is not in the current environment, or `{env:OAIBEST_API_KEY}` and the `env` array do not match the variable name.
+  </Accordion>
+  <Accordion title="404 or model not found">
+    `baseURL` is missing `/v1`, or a key in `models` does not match the site's model ID.
+  </Accordion>
+  <Accordion title="The custom model is missing from /models">
+    Check that the model is declared in `models` and the provider ID matches. Restart OpenCode after changes.
+  </Accordion>
+  <Accordion title="The config has no effect">
+    Check the file location and JSON syntax. Older configs used `provider` / `options` / `npm`; the current format uses `providers` / `settings` / `package`.
+  </Accordion>
+</AccordionGroup>

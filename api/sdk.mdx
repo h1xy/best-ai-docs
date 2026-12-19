@@ -1,0 +1,114 @@
+---
+title: "SDK 示例"
+description: "用 OpenAI、Anthropic 和 Google Gen AI 官方 SDK 调用 OAIBest API 的示例代码。"
+---
+
+官方 SDK 只需要改两处：Base URL 和 API Key。下面的示例都从环境变量 `OAIBEST_API_KEY` 读取令牌，把 `MODEL_ID` 换成站点上的模型 ID。
+
+## OpenAI SDK
+
+Base URL 填写 `https://api.oaibest.com/v1`。
+
+<CodeGroup>
+
+```python Python
+# pip install openai
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ["OAIBEST_API_KEY"],
+    base_url="https://api.oaibest.com/v1",
+)
+
+resp = client.chat.completions.create(
+    model="MODEL_ID",
+    messages=[{"role": "user", "content": "你好，请用一句话介绍你自己。"}],
+)
+print(resp.choices[0].message.content)
+```
+
+```javascript Node.js
+// npm install openai
+import OpenAI from "openai";
+
+const client = new OpenAI({
+  apiKey: process.env.OAIBEST_API_KEY,
+  baseURL: "https://api.oaibest.com/v1",
+});
+
+const resp = await client.chat.completions.create({
+  model: "MODEL_ID",
+  messages: [{ role: "user", content: "你好，请用一句话介绍你自己。" }],
+});
+console.log(resp.choices[0].message.content);
+```
+
+</CodeGroup>
+
+### Responses 接口
+
+```python
+resp = client.responses.create(
+    model="MODEL_ID",
+    input="你好，请用一句话介绍你自己。",
+)
+print(resp.output_text)
+```
+
+### 流式输出
+
+```python
+stream = client.chat.completions.create(
+    model="MODEL_ID",
+    messages=[{"role": "user", "content": "写一首四行短诗"}],
+    stream=True,
+)
+for chunk in stream:
+    if chunk.choices and chunk.choices[0].delta.content:
+        print(chunk.choices[0].delta.content, end="", flush=True)
+```
+
+## Anthropic SDK
+
+Base URL 填写根地址 `https://api.oaibest.com`，不要加 `/v1`。
+
+```python
+# pip install anthropic
+import os
+import anthropic
+
+client = anthropic.Anthropic(
+    api_key=os.environ["OAIBEST_API_KEY"],
+    base_url="https://api.oaibest.com",
+)
+
+message = client.messages.create(
+    model="MODEL_ID",
+    max_tokens=1024,
+    messages=[{"role": "user", "content": "你好，请用一句话介绍你自己。"}],
+)
+print(message.content[0].text)
+```
+
+## Google Gen AI SDK
+
+Base URL 填写根地址 `https://api.oaibest.com`，不要加 `/v1beta`。
+
+```python
+# pip install google-genai
+import os
+from google import genai
+from google.genai import types
+
+client = genai.Client(
+    api_key=os.environ["OAIBEST_API_KEY"],
+    http_options=types.HttpOptions(base_url="https://api.oaibest.com"),
+)
+
+resp = client.models.generate_content(
+    model="MODEL_ID",
+    contents="你好，请用一句话介绍你自己。",
+)
+print(resp.text)
+```
