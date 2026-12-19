@@ -1,0 +1,68 @@
+---
+title: "Cursor"
+description: "在 Cursor 中通过 Override OpenAI Base URL 使用 Best AI 的模型。"
+---
+
+Cursor 的自定义接口使用 OpenAI 兼容的 Chat Completions。请把令牌和地址填在 OpenAI 相关设置里，不要填到 Anthropic 栏。
+
+## 前提条件
+
+- 已创建 Best AI 令牌，下文用 `sk-xxxx` 表示。
+- 已确认要使用的模型 ID（`MODEL_ID`）。
+- 已安装并打开 Cursor。
+
+## 配置
+
+<Steps>
+  <Step title="填写令牌">
+    打开 **Cursor Settings > Models**，找到 **API Keys** 区域。在 **OpenAI API Key** 中粘贴 `sk-xxxx`，打开 **Use OpenAI API Key**，点击 **Save**。
+  </Step>
+  <Step title="覆盖 Base URL">
+    打开 **Override OpenAI Base URL**，填写：
+
+    ```text
+    https://api.oaibest.com/v1
+    ```
+
+    地址以 `/v1` 结尾，后面不要再加 `/chat/completions`。
+  </Step>
+  <Step title="添加模型">
+    在 **Models** 页的模型列表中添加自定义模型，名称填写 `MODEL_ID`，必须与站点模型 ID 完全一致。Cursor 不会自动读取站点的 `/v1/models`。
+  </Step>
+  <Step title="测试">
+    在 Chat 或 Agent 的模型选择器中选中该模型，发送一条短消息。
+  </Step>
+</Steps>
+
+## 使用范围
+
+- Cursor 会经自家服务器转发带自定义 Base URL 的请求，所以地址必须是公网可访问的 HTTPS。`https://api.oaibest.com/v1` 满足这个要求。
+- **Tab** 自动补全、**Auto** 选模型、Cloud / Background Agents 等功能不走自定义接口，仍使用 Cursor 自己的模型。
+- **Override OpenAI Base URL** 是全局开关。开启后，部分 OpenAI 系列内置模型也可能被转到 Best AI。要换回 Cursor 自带模型，先关闭该开关。
+- Cursor 可能把名称以 `claude-` 开头的模型当作 Anthropic 官方模型处理，不经过 **Override OpenAI Base URL**。如果这类模型请求没有到达 Best AI，请换用名称不以 `claude-` 开头的模型 ID。
+
+## 用 curl 验证
+
+```bash
+curl https://api.oaibest.com/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer sk-xxxx" \
+  -d '{
+    "model": "MODEL_ID",
+    "messages": [{"role": "user", "content": "你好，请用一句话介绍你自己。"}]
+  }'
+```
+
+## 常见问题
+
+<AccordionGroup>
+  <Accordion title="401、Invalid API key 或 Unauthorized">
+    令牌填错、复制时带了空格，或令牌已过期、被禁用。核对后重新点击 **Save**。
+  </Accordion>
+  <Accordion title="404 或 model not found">
+    Base URL 漏了 `/v1` 或多写了路径；自定义模型名称与站点模型 ID 不一致；或令牌分组未开通该模型。先用上面的 curl 确认。
+  </Accordion>
+  <Accordion title="Chat 可以，Agent 失败">
+    Agent 会附带工具调用，对接口兼容性要求更高。先在 Chat 中确认连通，再查看返回的错误信息。
+  </Accordion>
+</AccordionGroup>

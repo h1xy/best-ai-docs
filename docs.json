@@ -1,7 +1,7 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "OAIBest API",
+  "name": "Best AI",
   "colors": {
     "primary": "#2563EB",
     "light": "#60A5FA",
@@ -21,7 +21,7 @@
         "default": true,
         "tabs": [
           {
-            "tab": "指南",
+            "tab": "首页",
             "groups": [
               {
                 "group": "快速开始",
@@ -29,7 +29,12 @@
                   "index",
                   "quickstart"
                 ]
-              },
+              }
+            ]
+          },
+          {
+            "tab": "用户指南",
+            "groups": [
               {
                 "group": "用户指南",
                 "pages": [
@@ -49,34 +54,49 @@
                   "guide/pricing",
                   "guide/faq"
                 ]
-              },
+              }
+            ]
+          },
+          {
+            "tab": "用户场景",
+            "groups": [
               {
-                "group": "API 基础",
+                "group": "概览",
                 "pages": [
-                  "api/authentication",
-                  "api/completion-object",
-                  "api/sdk",
-                  "api/reasoning",
-                  "api/async-tasks",
-                  "api/errors"
+                  "scenarios/index"
                 ]
               },
               {
-                "group": "客户端与 Agent 接入",
+                "group": "对话应用",
                 "pages": [
-                  "clients/overview",
-                  "clients/claude-code",
-                  "clients/codex",
-                  "clients/cursor",
-                  "clients/opencode",
-                  "clients/cline",
-                  "clients/gemini-cli",
-                  "clients/pi",
-                  "clients/magpie",
-                  "clients/hermes-agent",
-                  "clients/openclaw",
-                  "clients/cherry-studio",
-                  "clients/chatbox"
+                  "scenarios/chat/cherry-studio",
+                  "scenarios/chat/chatbox"
+                ]
+              },
+              {
+                "group": "编程开发",
+                "pages": [
+                  "scenarios/programming/claude-code",
+                  "scenarios/programming/codex",
+                  "scenarios/programming/cursor",
+                  "scenarios/programming/opencode",
+                  "scenarios/programming/cline",
+                  "scenarios/programming/gemini-cli",
+                  "scenarios/programming/pi",
+                  "scenarios/programming/magpie"
+                ]
+              },
+              {
+                "group": "Agent",
+                "pages": [
+                  "scenarios/agent/hermes-agent",
+                  "scenarios/agent/openclaw"
+                ]
+              },
+              {
+                "group": "翻译应用",
+                "pages": [
+                  "scenarios/translation/immersive-translate"
                 ]
               }
             ]
@@ -88,6 +108,17 @@
                 "group": "概览",
                 "pages": [
                   "api-reference/introduction"
+                ]
+              },
+              {
+                "group": "API 基础",
+                "pages": [
+                  "api/authentication",
+                  "api/completion-object",
+                  "api/sdk",
+                  "api/reasoning",
+                  "api/async-tasks",
+                  "api/errors"
                 ]
               },
               {
@@ -231,7 +262,7 @@
         "language": "en",
         "tabs": [
           {
-            "tab": "Guides",
+            "tab": "Home",
             "groups": [
               {
                 "group": "Get started",
@@ -239,7 +270,12 @@
                   "en/index",
                   "en/quickstart"
                 ]
-              },
+              }
+            ]
+          },
+          {
+            "tab": "User guide",
+            "groups": [
               {
                 "group": "User guide",
                 "pages": [
@@ -259,34 +295,49 @@
                   "en/guide/pricing",
                   "en/guide/faq"
                 ]
-              },
+              }
+            ]
+          },
+          {
+            "tab": "Use cases",
+            "groups": [
               {
-                "group": "API basics",
+                "group": "Overview",
                 "pages": [
-                  "en/api/authentication",
-                  "en/api/completion-object",
-                  "en/api/sdk",
-                  "en/api/reasoning",
-                  "en/api/async-tasks",
-                  "en/api/errors"
+                  "en/scenarios/index"
                 ]
               },
               {
-                "group": "Clients and agents",
+                "group": "Chat apps",
                 "pages": [
-                  "en/clients/overview",
-                  "en/clients/claude-code",
-                  "en/clients/codex",
-                  "en/clients/cursor",
-                  "en/clients/opencode",
-                  "en/clients/cline",
-                  "en/clients/gemini-cli",
-                  "en/clients/pi",
-                  "en/clients/magpie",
-                  "en/clients/hermes-agent",
-                  "en/clients/openclaw",
-                  "en/clients/cherry-studio",
-                  "en/clients/chatbox"
+                  "en/scenarios/chat/cherry-studio",
+                  "en/scenarios/chat/chatbox"
+                ]
+              },
+              {
+                "group": "Coding",
+                "pages": [
+                  "en/scenarios/programming/claude-code",
+                  "en/scenarios/programming/codex",
+                  "en/scenarios/programming/cursor",
+                  "en/scenarios/programming/opencode",
+                  "en/scenarios/programming/cline",
+                  "en/scenarios/programming/gemini-cli",
+                  "en/scenarios/programming/pi",
+                  "en/scenarios/programming/magpie"
+                ]
+              },
+              {
+                "group": "Agents",
+                "pages": [
+                  "en/scenarios/agent/hermes-agent",
+                  "en/scenarios/agent/openclaw"
+                ]
+              },
+              {
+                "group": "Translation",
+                "pages": [
+                  "en/scenarios/translation/immersive-translate"
                 ]
               }
             ]
@@ -298,6 +349,17 @@
                 "group": "Overview",
                 "pages": [
                   "en/api-reference/introduction"
+                ]
+              },
+              {
+                "group": "API basics",
+                "pages": [
+                  "en/api/authentication",
+                  "en/api/completion-object",
+                  "en/api/sdk",
+                  "en/api/reasoning",
+                  "en/api/async-tasks",
+                  "en/api/errors"
                 ]
               },
               {
@@ -438,5 +500,111 @@
         ]
       }
     ]
-  }
+  },
+  "redirects": [
+    {
+      "source": "/clients/overview",
+      "destination": "/scenarios"
+    },
+    {
+      "source": "/clients/cherry-studio",
+      "destination": "/scenarios/chat/cherry-studio"
+    },
+    {
+      "source": "/clients/chatbox",
+      "destination": "/scenarios/chat/chatbox"
+    },
+    {
+      "source": "/clients/claude-code",
+      "destination": "/scenarios/programming/claude-code"
+    },
+    {
+      "source": "/clients/codex",
+      "destination": "/scenarios/programming/codex"
+    },
+    {
+      "source": "/clients/cursor",
+      "destination": "/scenarios/programming/cursor"
+    },
+    {
+      "source": "/clients/opencode",
+      "destination": "/scenarios/programming/opencode"
+    },
+    {
+      "source": "/clients/cline",
+      "destination": "/scenarios/programming/cline"
+    },
+    {
+      "source": "/clients/gemini-cli",
+      "destination": "/scenarios/programming/gemini-cli"
+    },
+    {
+      "source": "/clients/pi",
+      "destination": "/scenarios/programming/pi"
+    },
+    {
+      "source": "/clients/magpie",
+      "destination": "/scenarios/programming/magpie"
+    },
+    {
+      "source": "/clients/hermes-agent",
+      "destination": "/scenarios/agent/hermes-agent"
+    },
+    {
+      "source": "/clients/openclaw",
+      "destination": "/scenarios/agent/openclaw"
+    },
+    {
+      "source": "/en/clients/overview",
+      "destination": "/en/scenarios"
+    },
+    {
+      "source": "/en/clients/cherry-studio",
+      "destination": "/en/scenarios/chat/cherry-studio"
+    },
+    {
+      "source": "/en/clients/chatbox",
+      "destination": "/en/scenarios/chat/chatbox"
+    },
+    {
+      "source": "/en/clients/claude-code",
+      "destination": "/en/scenarios/programming/claude-code"
+    },
+    {
+      "source": "/en/clients/codex",
+      "destination": "/en/scenarios/programming/codex"
+    },
+    {
+      "source": "/en/clients/cursor",
+      "destination": "/en/scenarios/programming/cursor"
+    },
+    {
+      "source": "/en/clients/opencode",
+      "destination": "/en/scenarios/programming/opencode"
+    },
+    {
+      "source": "/en/clients/cline",
+      "destination": "/en/scenarios/programming/cline"
+    },
+    {
+      "source": "/en/clients/gemini-cli",
+      "destination": "/en/scenarios/programming/gemini-cli"
+    },
+    {
+      "source": "/en/clients/pi",
+      "destination": "/en/scenarios/programming/pi"
+    },
+    {
+      "source": "/en/clients/magpie",
+      "destination": "/en/scenarios/programming/magpie"
+    },
+    {
+      "source": "/en/clients/hermes-agent",
+      "destination": "/en/scenarios/agent/hermes-agent"
+    },
+    {
+      "source": "/en/clients/openclaw",
+      "destination": "/en/scenarios/agent/openclaw"
+    }
+  ]
 }

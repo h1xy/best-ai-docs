@@ -1,0 +1,94 @@
+---
+title: "Immersive Translate"
+description: "Connect Best AI to the Immersive Translate browser extension through its OpenAI service for bilingual web, PDF and subtitle translation."
+---
+
+[Immersive Translate](https://immersivetranslate.com) is a browser extension for side-by-side bilingual translation of web pages, PDFs, ebooks and video subtitles. Its OpenAI translation service can call Best AI, and usage is charged to your account quota.
+
+## Prerequisites
+
+- A Best AI API key, written as `sk-xxxx` below. Create a separate key for translation so you can tell its usage apart in [Usage logs](/en/guide/log).
+- The model ID you want to use (`MODEL_ID`). Web translation sends many requests, so pick a fast, low-cost, non-reasoning model. Reasoning models are noticeably slower and more expensive.
+- Immersive Translate installed in Chrome, Edge, Firefox or Safari. Search for "Immersive Translate" in your browser's extension store, or install it from the [official site](https://immersivetranslate.com).
+
+## Configure
+
+<Steps>
+  <Step title="Open the translation service settings">
+    Click the Immersive Translate icon in the browser toolbar, open **Settings > Translation Services**, and choose **OpenAI**.
+  </Step>
+  <Step title="Enter the key">
+    Switch to **Custom API Key** mode and paste `sk-xxxx` into **APIKEY**.
+  </Step>
+  <Step title="Enter the endpoint URL">
+    Expand **More custom options** and enter the full address in **Custom API endpoint**:
+
+    ```text
+    https://api.oaibest.com/v1/chat/completions
+    ```
+
+    Use the full address ending in `/v1/chat/completions`. With only `https://api.oaibest.com` or `https://api.oaibest.com/v1`, some versions build a wrong path and return 404.
+  </Step>
+  <Step title="Choose a model">
+    Enter `MODEL_ID` as a custom model, exactly as on the site, and select it under **Model**.
+  </Step>
+  <Step title="Test">
+    Click **Test service**. When it passes, open a foreign-language page and start translating.
+  </Step>
+</Steps>
+
+## Control cost and rate
+
+- Lower **Max requests per second** under **More custom options**. Ebooks and long pages send many requests; on `429`, drop to a few per second.
+- Use a separate key and set a quota limit on it in [API keys](/en/guide/token), so one translation job cannot use too much quota.
+- Immersive Translate caches translated content, so reopening the same page does not charge again.
+
+## Custom prompts
+
+In the OpenAI service's extra settings you can change the translation prompt for better results on specific content. For example:
+
+```text Technical docs
+As a technical documentation translator:
+1. Keep all technical terms in the original language
+2. Add a translation in parentheses
+3. Keep code and commands in their original format
+```
+
+```text Academic papers
+As an academic translator:
+1. Use formal academic wording
+2. Keep citation formats
+3. Translate technical terms accurately
+```
+
+## Test with curl
+
+```bash
+curl https://api.oaibest.com/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer sk-xxxx" \
+  -d '{
+    "model": "MODEL_ID",
+    "messages": [{"role": "user", "content": "Translate to Chinese: Hello, world!"}]
+  }'
+```
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Test service returns 404">
+    The endpoint URL is incomplete. Enter `https://api.oaibest.com/v1/chat/completions`.
+  </Accordion>
+  <Accordion title="Returns 401">
+    The key is missing, wrong or no longer valid. Check the **APIKEY** field, or check the key's status on the [API keys](/en/guide/token) page.
+  </Accordion>
+  <Accordion title="Returns 403 with a valid key">
+    Usually the account balance or the key's quota has run out, or the model is outside what the key may use. Top up in [Wallet](/en/guide/wallet), or adjust the key in [API keys](/en/guide/token), then retry.
+  </Accordion>
+  <Accordion title="Some paragraphs fail to translate">
+    Usually too many requests triggered the rate limit (`429`). Lower the max requests per second and retry.
+  </Accordion>
+  <Accordion title="Translation is slow">
+    Switch to a faster non-reasoning model, or translate less text at a time.
+  </Accordion>
+</AccordionGroup>

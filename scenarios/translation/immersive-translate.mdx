@@ -1,0 +1,94 @@
+---
+title: "沉浸式翻译"
+description: "在沉浸式翻译浏览器扩展中通过 OpenAI 翻译服务接入 Best AI，实现网页、PDF 和视频字幕的双语对照翻译。"
+---
+
+[沉浸式翻译](https://immersivetranslate.com) 是一款浏览器双语对照翻译扩展，支持网页、PDF、电子书和视频字幕翻译。它的 OpenAI 翻译服务可以调用 Best AI，按实际用量从账户额度中扣费。
+
+## 前提条件
+
+- 已创建 Best AI 的 API 密钥，下文用 `sk-xxxx` 表示。建议为翻译单独创建一个密钥，方便在 [使用日志](/guide/log) 中区分消耗。
+- 已确认要使用的模型 ID（`MODEL_ID`）。网页翻译请求量大，建议选择速度快、单价低的非推理模型。推理模型会明显变慢、变贵。
+- 已在 Chrome、Edge、Firefox 或 Safari 中安装沉浸式翻译扩展。在浏览器扩展商店搜索「沉浸式翻译」或「Immersive Translate」，或从 [官网](https://immersivetranslate.com) 安装。
+
+## 配置
+
+<Steps>
+  <Step title="打开翻译服务设置">
+    点击浏览器工具栏的沉浸式翻译图标，进入 **设置 > 翻译服务**，选择 **OpenAI**。
+  </Step>
+  <Step title="填写密钥">
+    切换为 **自定义 API Key** 模式，在 **APIKEY** 中粘贴 `sk-xxxx`。
+  </Step>
+  <Step title="填写接口地址">
+    展开 **更多自定义选项**，在 **自定义 API 接口地址** 中填写完整地址：
+
+    ```text
+    https://api.oaibest.com/v1/chat/completions
+    ```
+
+    请填写以 `/v1/chat/completions` 结尾的完整地址。只填 `https://api.oaibest.com` 或 `https://api.oaibest.com/v1` 时，部分版本会拼出错误的路径并返回 404。
+  </Step>
+  <Step title="选择模型">
+    在自定义模型中输入 `MODEL_ID`，名称必须与站点模型 ID 完全一致，并在 **模型** 中选中它。
+  </Step>
+  <Step title="测试">
+    点击 **测试服务**，成功后打开一个外文网页开始翻译。
+  </Step>
+</Steps>
+
+## 控制消耗和频率
+
+- 在 **更多自定义选项** 中调低 **每秒最大请求数**。翻译电子书或长网页时请求很多，遇到 `429` 时先降到每秒几个。
+- 使用单独的密钥，并在 [API 密钥](/guide/token) 中为它设置额度上限，避免一次翻译消耗过多额度。
+- 沉浸式翻译会缓存已翻译的内容，重复打开同一页面不会重复计费。
+
+## 自定义提示词
+
+在 OpenAI 服务的更多设置中可以修改翻译提示词，针对不同内容获得更好的效果。例如：
+
+```text 技术文档
+作为技术文档翻译专家，请：
+1. 保留所有技术术语的原文
+2. 在括号中提供中文解释
+3. 保持代码和命令的原始格式
+```
+
+```text 学术论文
+作为学术翻译专家，请：
+1. 使用学术规范的表达方式
+2. 保留引用格式
+3. 准确翻译专业术语
+```
+
+## 用 curl 验证
+
+```bash
+curl https://api.oaibest.com/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer sk-xxxx" \
+  -d '{
+    "model": "MODEL_ID",
+    "messages": [{"role": "user", "content": "Translate to Chinese: Hello, world!"}]
+  }'
+```
+
+## 常见问题
+
+<AccordionGroup>
+  <Accordion title="测试服务返回 404">
+    接口地址不完整。请填写 `https://api.oaibest.com/v1/chat/completions`。
+  </Accordion>
+  <Accordion title="返回 401">
+    密钥缺失、填错或已失效。检查 **APIKEY** 一栏，或在 [API 密钥](/guide/token) 页面确认密钥状态。
+  </Accordion>
+  <Accordion title="密钥有效却返回 403">
+    通常是账户余额或密钥额度已用完，或模型不在密钥允许的范围内。在 [钱包](/guide/wallet) 中充值，或在 [API 密钥](/guide/token) 中调整设置后重试。
+  </Accordion>
+  <Accordion title="一部分段落翻译失败">
+    多半是请求过于频繁触发了限流（`429`）。调低每秒最大请求数后重试。
+  </Accordion>
+  <Accordion title="翻译速度慢">
+    换用更快的非推理模型，或减少单次翻译的文本量。
+  </Accordion>
+</AccordionGroup>
