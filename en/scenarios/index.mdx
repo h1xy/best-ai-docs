@@ -1,0 +1,66 @@
+---
+title: "Use cases overview"
+description: "Use Best AI in chat apps, coding tools, agents and translation apps: the protocol, base URL and setup guide for each tool."
+---
+
+Best AI works with many AI tools. Find your tool by use case, then open its setup guide.
+
+<CardGroup cols={2}>
+  <Card title="Chat apps" icon="comments" href="#chat-apps">
+    Desktop chat clients such as Cherry Studio and Chatbox.
+  </Card>
+  <Card title="Coding" icon="code" href="#coding">
+    Coding tools such as Claude Code, Codex, Cursor, OpenCode and Pi.
+  </Card>
+  <Card title="Agents" icon="robot" href="#agents">
+    Autonomous agents such as Hermes Agent and OpenClaw.
+  </Card>
+  <Card title="Translation" icon="language" href="#translation">
+    Web and document translation tools such as Immersive Translate.
+  </Card>
+</CardGroup>
+
+## Before you start
+
+Every guide assumes you have done the following:
+
+1. Created a key on the "API Keys" page in the console and copied the key that starts with `sk-`. See [API keys](/en/guide/token).
+2. Found the model ID you want in the [model marketplace](https://api.oaibest.com/pricing) or through `/v1/models`, and checked that the key's group includes that model. The guides write the model ID as `MODEL_ID`.
+3. Confirmed the key and model work with the curl command in the [Quickstart](/en/quickstart) before configuring a tool.
+
+## Chat apps
+
+| Tool | Protocol | Base URL |
+| --- | --- | --- |
+| [Cherry Studio](/en/scenarios/chat/cherry-studio) | New API (multi-protocol) | `https://api.oaibest.com` |
+| [Chatbox](/en/scenarios/chat/chatbox) | OpenAI Chat Completions | `https://api.oaibest.com` |
+
+## Coding
+
+| Tool | Protocol | Base URL |
+| --- | --- | --- |
+| [Claude Code](/en/scenarios/programming/claude-code) | Anthropic Messages | `https://api.oaibest.com` |
+| [Codex CLI](/en/scenarios/programming/codex) | OpenAI Responses | `https://api.oaibest.com/v1` |
+| [Cursor](/en/scenarios/programming/cursor) | OpenAI Chat Completions | `https://api.oaibest.com/v1` |
+| [OpenCode](/en/scenarios/programming/opencode) | OpenAI Chat Completions | `https://api.oaibest.com/v1` |
+| [Cline](/en/scenarios/programming/cline) | OpenAI Chat Completions | `https://api.oaibest.com/v1` |
+| [Gemini CLI](/en/scenarios/programming/gemini-cli) | Gemini native | `https://api.oaibest.com` |
+| [Pi](/en/scenarios/programming/pi) | OpenAI / Anthropic / Gemini | `https://api.oaibest.com/v1` |
+| [Magpie](/en/scenarios/programming/magpie) | OpenAI / Anthropic | `https://api.oaibest.com/v1` and `https://api.oaibest.com` |
+
+<Tip>
+Using several coding tools? Manage them with [Magpie](/en/scenarios/programming/magpie). Add Best AI to Magpie once, then pick a model for each tool.
+</Tip>
+
+## Agents
+
+| Tool | Protocol | Base URL |
+| --- | --- | --- |
+| [Hermes Agent](/en/scenarios/agent/hermes-agent) | OpenAI Chat Completions | `https://api.oaibest.com/v1` |
+| [OpenClaw](/en/scenarios/agent/openclaw) | OpenAI Chat Completions | `https://api.oaibest.com/v1` |
+
+## Translation
+
+| Tool | Protocol | Endpoint URL |
+| --- | --- | --- |
+| [Immersive Translate](/en/scenarios/translation/immersive-translate) | OpenAI Chat Completions | `https://api.oaibest.com/v1/chat/completions` |

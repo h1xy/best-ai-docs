@@ -1,0 +1,74 @@
+---
+title: "Codex CLI"
+description: "Add a custom provider to OpenAI Codex CLI and use Best AI through the Responses API."
+---
+
+Codex sends requests to the Responses API at `{base_url}/responses`. Set `base_url` to `https://api.oaibest.com/v1`, so the final path is `https://api.oaibest.com/v1/responses`.
+
+## Prerequisites
+
+- An Best AI key, written as `sk-xxxx` below.
+- A model ID (`MODEL_ID`) that supports the Responses API.
+- Codex CLI installed, so you can run `codex` in a terminal.
+
+## Configure
+
+<Steps>
+  <Step title="Store the key in an environment variable">
+    ```bash
+    export OAIBEST_API_KEY="sk-xxxx"
+    ```
+
+    Add this line to `~/.bashrc` or `~/.zshrc` to keep it.
+  </Step>
+  <Step title="Add a custom provider">
+    Edit `~/.codex/config.toml`:
+
+    ```toml ~/.codex/config.toml
+    model = "MODEL_ID"
+    model_provider = "oaibest"
+
+    [model_providers.oaibest]
+    name = "Best AI"
+    base_url = "https://api.oaibest.com/v1"
+    env_key = "OAIBEST_API_KEY"
+    wire_api = "responses"
+    ```
+
+    `env_key` is the name of the environment variable, not the key itself. `openai`, `ollama` and `lmstudio` are built-in provider IDs and cannot be reused.
+  </Step>
+  <Step title="Start Codex">
+    Run `codex` in the same terminal, check that the current model is `MODEL_ID`, and send a short message.
+  </Step>
+</Steps>
+
+The Codex IDE extension shares this config with the CLI. Open it from the gear icon with **Codex Settings > Open config.toml**.
+
+## Test with curl
+
+```bash
+curl https://api.oaibest.com/v1/responses \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $OAIBEST_API_KEY" \
+  -d '{
+    "model": "MODEL_ID",
+    "input": "Introduce yourself in one sentence."
+  }'
+```
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="401 or Unauthorized">
+    `OAIBEST_API_KEY` is not set, or its name does not match `env_key`. Run `echo $OAIBEST_API_KEY` in the terminal where you start `codex`.
+  </Accordion>
+  <Accordion title="404 or /responses not found">
+    `base_url` is missing `/v1` or has an extra `/responses`. The correct value is `https://api.oaibest.com/v1`.
+  </Accordion>
+  <Accordion title="Model not found, or the Responses API returns an error">
+    Codex only uses the Responses API. Models that only support `/v1/chat/completions` do not work with this setup. Confirm the model works on `/v1/responses` with the curl command above.
+  </Accordion>
+  <Accordion title="The config has no effect">
+    Make sure you edited `~/.codex/config.toml`, the TOML is valid, and `model_provider` matches the ID in `[model_providers.oaibest]`. Restart `codex` after changes.
+  </Accordion>
+</AccordionGroup>

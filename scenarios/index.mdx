@@ -1,0 +1,66 @@
+---
+title: "用户场景总览"
+description: "在对话应用、编程开发、Agent 和翻译应用中使用 Best AI：各工具使用的协议、Base URL 和接入教程。"
+---
+
+Best AI 可以接入各类 AI 工具。按你的使用场景找到对应工具，再打开接入教程。
+
+<CardGroup cols={2}>
+  <Card title="对话应用" icon="comments" href="#对话应用">
+    Cherry Studio、Chatbox 等桌面聊天客户端。
+  </Card>
+  <Card title="编程开发" icon="code" href="#编程开发">
+    Claude Code、Codex、Cursor、OpenCode、Pi 等编程工具。
+  </Card>
+  <Card title="Agent" icon="robot" href="#agent">
+    Hermes Agent、OpenClaw 等自主 Agent。
+  </Card>
+  <Card title="翻译应用" icon="language" href="#翻译应用">
+    沉浸式翻译等网页和文档翻译工具。
+  </Card>
+</CardGroup>
+
+## 接入前准备
+
+所有教程都需要以下准备：
+
+1. 在控制台的「API 密钥」页面创建密钥，复制以 `sk-` 开头的密钥。见 [API 密钥](/guide/token)。
+2. 在 [模型广场](https://api.oaibest.com/pricing) 或 `/v1/models` 确认要使用的模型 ID，并确认密钥所在分组已开通该模型。教程中用 `MODEL_ID` 表示模型 ID。
+3. 先用 [快速开始](/quickstart) 中的 curl 命令确认密钥和模型可用，再配置工具。
+
+## 对话应用
+
+| 工具 | 协议 | Base URL |
+| --- | --- | --- |
+| [Cherry Studio](/scenarios/chat/cherry-studio) | New API（多协议） | `https://api.oaibest.com` |
+| [Chatbox](/scenarios/chat/chatbox) | OpenAI Chat Completions | `https://api.oaibest.com` |
+
+## 编程开发
+
+| 工具 | 协议 | Base URL |
+| --- | --- | --- |
+| [Claude Code](/scenarios/programming/claude-code) | Anthropic Messages | `https://api.oaibest.com` |
+| [Codex CLI](/scenarios/programming/codex) | OpenAI Responses | `https://api.oaibest.com/v1` |
+| [Cursor](/scenarios/programming/cursor) | OpenAI Chat Completions | `https://api.oaibest.com/v1` |
+| [OpenCode](/scenarios/programming/opencode) | OpenAI Chat Completions | `https://api.oaibest.com/v1` |
+| [Cline](/scenarios/programming/cline) | OpenAI Chat Completions | `https://api.oaibest.com/v1` |
+| [Gemini CLI](/scenarios/programming/gemini-cli) | Gemini 原生 | `https://api.oaibest.com` |
+| [Pi](/scenarios/programming/pi) | OpenAI / Anthropic / Gemini | `https://api.oaibest.com/v1` |
+| [Magpie](/scenarios/programming/magpie) | OpenAI / Anthropic | `https://api.oaibest.com/v1` 和 `https://api.oaibest.com` |
+
+<Tip>
+同时使用多个编程工具时，可以用 [Magpie](/scenarios/programming/magpie) 统一管理。在 Magpie 里添加一次 Best AI，就能为每个工具选择模型。
+</Tip>
+
+## Agent
+
+| 工具 | 协议 | Base URL |
+| --- | --- | --- |
+| [Hermes Agent](/scenarios/agent/hermes-agent) | OpenAI Chat Completions | `https://api.oaibest.com/v1` |
+| [OpenClaw](/scenarios/agent/openclaw) | OpenAI Chat Completions | `https://api.oaibest.com/v1` |
+
+## 翻译应用
+
+| 工具 | 协议 | 接口地址 |
+| --- | --- | --- |
+| [沉浸式翻译](/scenarios/translation/immersive-translate) | OpenAI Chat Completions | `https://api.oaibest.com/v1/chat/completions` |

@@ -1,0 +1,61 @@
+---
+title: "Gemini CLI"
+description: "Use Best AI Gemini models in Gemini CLI with GOOGLE_GEMINI_BASE_URL."
+---
+
+When Gemini CLI authenticates with `GEMINI_API_KEY`, `GOOGLE_GEMINI_BASE_URL` overrides the Gemini API address. Set it to the root `https://api.oaibest.com` and do **not** add `/v1` or `/v1beta`. Gemini CLI appends native paths such as `/v1beta/models/{model}:generateContent` itself.
+
+## Prerequisites
+
+- An Best AI key, written as `sk-xxxx` below.
+- A Gemini model ID (`MODEL_ID`) that supports the native Gemini API.
+- Gemini CLI installed, so you can run `gemini` in a terminal.
+
+## Configure
+
+Set the following in your shell, or in a `.env` file that Gemini CLI loads (the current directory, parent directories, or `~/.env`):
+
+```bash
+export GEMINI_API_KEY="sk-xxxx"
+export GOOGLE_GEMINI_BASE_URL="https://api.oaibest.com"
+export GEMINI_MODEL="MODEL_ID"
+```
+
+- `GEMINI_API_KEY` holds your Best AI key.
+- `GEMINI_MODEL` must match the site's model ID exactly.
+
+Open a new terminal, run `gemini`, and send a short message.
+
+<Warning>
+Do not sign in with a Google account. Requests only go to `GOOGLE_GEMINI_BASE_URL` when you authenticate with `GEMINI_API_KEY`. Also do not mix this with `GOOGLE_VERTEX_BASE_URL`, which is for Vertex AI.
+</Warning>
+
+## Test with curl
+
+```bash
+curl "https://api.oaibest.com/v1beta/models/MODEL_ID:generateContent" \
+  -H "Content-Type: application/json" \
+  -H "x-goog-api-key: sk-xxxx" \
+  -d '{
+    "contents": [{"role": "user", "parts": [{"text": "Introduce yourself in one sentence."}]}]
+  }'
+```
+
+A JSON response that contains `candidates` means the endpoint works.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="401 or authentication failed">
+    The key is invalid. Confirm it with the curl command above.
+  </Accordion>
+  <Accordion title="404 or wrong path">
+    Do not set `GOOGLE_GEMINI_BASE_URL` to `https://api.oaibest.com/v1` or `/v1beta`.
+  </Accordion>
+  <Accordion title="The variables have no effect">
+    Some variables are not loaded from a project `.env`. Put them in your shell config or `~/.env`, open a new terminal and run `gemini` again.
+  </Accordion>
+  <Accordion title="Gemini CLI still uses Google sign-in">
+    Make sure `GEMINI_API_KEY` and `GOOGLE_GEMINI_BASE_URL` are set, and no variable forces Google sign-in or Vertex AI.
+  </Accordion>
+</AccordionGroup>

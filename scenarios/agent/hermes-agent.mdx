@@ -1,0 +1,72 @@
+---
+title: "Hermes Agent"
+description: "在 Hermes Agent 中添加自定义端点（Custom endpoint），通过 OpenAI 兼容接口使用 Best AI。"
+---
+
+Hermes Agent 可以接入任何实现了 `/v1/chat/completions` 的服务。Base URL 填写 `https://api.oaibest.com/v1`，必须带 `/v1`。
+
+## 前提条件
+
+- 已创建 Best AI 令牌，下文用 `sk-xxxx` 表示。
+- 已确认要使用的模型 ID（`MODEL_ID`），且该模型支持 OpenAI 兼容接口。
+- 已安装 Hermes Agent，可以在终端运行 `hermes`。安装方法见 [Hermes Agent 官方文档](https://hermes-agent.nousresearch.com/docs)。
+
+## 配置
+
+<Steps>
+  <Step title="运行配置向导">
+    在终端（不在 Hermes 会话内）运行：
+
+    ```bash
+    hermes model
+    ```
+  </Step>
+  <Step title="选择自定义端点">
+    选择 **Custom endpoint**，依次填写：
+
+    ```text
+    API base URL: https://api.oaibest.com/v1
+    API key: sk-xxxx
+    Model name: MODEL_ID
+    ```
+
+    如果向导要求填写 Context length，按模型实际上下文长度填写。配置会保存到 `~/.hermes/config.yaml`。
+  </Step>
+  <Step title="开始对话">
+    ```bash
+    hermes
+    ```
+
+    发送一条短消息测试。会话内可以用 `/model` 在已配置的模型之间快速切换。要添加新的 provider，需要退出会话后重新运行 `hermes model`。
+  </Step>
+</Steps>
+
+<Note>
+视觉、上下文压缩等辅助任务默认也使用你的主模型。需要时可以在 Hermes 配置中为这些任务单独指定模型。
+</Note>
+
+## 用 curl 验证
+
+```bash
+curl https://api.oaibest.com/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer sk-xxxx" \
+  -d '{
+    "model": "MODEL_ID",
+    "messages": [{"role": "user", "content": "你好，请用一句话介绍你自己。"}]
+  }'
+```
+
+## 常见问题
+
+<AccordionGroup>
+  <Accordion title="401 或没有凭证">
+    令牌填错或已失效。重新运行 `hermes model`，选择 **Custom endpoint** 并更新 API key。
+  </Accordion>
+  <Accordion title="404 或模型不存在">
+    API base URL 漏了 `/v1`，或 Model name 与站点模型 ID 不一致。
+  </Accordion>
+  <Accordion title="修改配置后没有生效">
+    Hermes 以 `~/.hermes/config.yaml` 为准。修改后重新启动 `hermes`。
+  </Accordion>
+</AccordionGroup>

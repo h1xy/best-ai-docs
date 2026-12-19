@@ -1,0 +1,79 @@
+---
+title: "Claude Code"
+description: "在 Claude Code 中通过 Anthropic 原生接口使用 Best AI，配置 ANTHROPIC_BASE_URL 和令牌。"
+---
+
+Claude Code 使用 Anthropic 的 `/v1/messages` 接口。`ANTHROPIC_BASE_URL` 填写根地址 `https://api.oaibest.com`，**不要**加 `/v1`，Claude Code 会自动拼接 `/v1/messages`。
+
+## 前提条件
+
+- 已创建 Best AI 令牌，下文用 `sk-xxxx` 表示。
+- 已确认要使用的 Claude 模型 ID，下文用 `MODEL_ID` 表示，且该模型支持 Anthropic 原生接口。
+- 已安装 Claude Code，可以在终端运行 `claude`。
+
+## 配置
+
+推荐把变量写在 `~/.claude/settings.json` 的 `env` 中（Windows 为 `%USERPROFILE%\.claude\settings.json`），对所有项目生效：
+
+```json ~/.claude/settings.json
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://api.oaibest.com",
+    "ANTHROPIC_AUTH_TOKEN": "sk-xxxx",
+    "ANTHROPIC_MODEL": "MODEL_ID"
+  }
+}
+```
+
+- `ANTHROPIC_AUTH_TOKEN` 以 `Authorization: Bearer` 发送令牌。
+- `ANTHROPIC_MODEL` 必须与站点模型 ID 完全一致。不要依赖 `sonnet`、`opus` 等别名，它们可能解析成站点没有提供的官方 ID。
+
+也可以只在当前终端临时生效：
+
+```bash
+export ANTHROPIC_BASE_URL="https://api.oaibest.com"
+export ANTHROPIC_AUTH_TOKEN="sk-xxxx"
+export ANTHROPIC_MODEL="MODEL_ID"
+claude
+```
+
+同一变量同时出现在 shell 和 settings 文件中时，以 settings 文件为准。
+
+启动 `claude` 后运行 `/status`，确认 `Anthropic base URL` 显示为 `https://api.oaibest.com`。需要切换模型时，在会话中运行 `/model MODEL_ID`。
+
+<Warning>
+不要把令牌写进项目内会提交到 Git 的 `.claude/settings.json`。项目级配置需要密钥时，使用被 gitignore 的 `.claude/settings.local.json`。
+</Warning>
+
+## 用 curl 验证
+
+```bash
+curl https://api.oaibest.com/v1/messages \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer sk-xxxx" \
+  -H "anthropic-version: 2023-06-01" \
+  -d '{
+    "model": "MODEL_ID",
+    "max_tokens": 64,
+    "messages": [{"role": "user", "content": "你好，请用一句话介绍你自己。"}]
+  }'
+```
+
+返回以 `"id": "msg_` 开头并包含 `content` 的 JSON，说明接口可用。
+
+## 常见问题
+
+<AccordionGroup>
+  <Accordion title="401 或认证失败">
+    令牌填错或已失效。先用上面的 curl 确认令牌可用，修改设置后重新启动 `claude`。
+  </Accordion>
+  <Accordion title="404 或请求路径错误">
+    `ANTHROPIC_BASE_URL` 不要写成 `https://api.oaibest.com/v1`，也不要带 `/v1/messages`。
+  </Accordion>
+  <Accordion title="模型不存在">
+    把 `ANTHROPIC_MODEL` 设为站点上的完整模型 ID，或在会话中运行 `/model MODEL_ID`。
+  </Accordion>
+  <Accordion title="仍然跳到官方登录页，或 /status 没有显示 base URL">
+    变量没有进入当前会话。检查 settings 文件的路径和 JSON 格式，或确认 `export` 与启动 `claude` 在同一个终端里执行。
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,60 @@
+---
+title: "Chatbox"
+description: "Add an OpenAI API compatible provider in Chatbox to use Best AI models."
+---
+
+A custom provider in Chatbox needs an **API Key** and an **API Host**. Leave **API Path** empty; it defaults to `/v1/chat/completions`. So set API Host to the root `https://api.oaibest.com`, without `/v1`.
+
+## Prerequisites
+
+- An Best AI key, written as `sk-xxxx` below.
+- The model ID you want to use (`MODEL_ID`).
+- Chatbox installed and open.
+
+## Configure
+
+<Steps>
+  <Step title="Open provider settings">
+    Click the settings button in the sidebar and open **Model Provider**.
+  </Step>
+  <Step title="Add a provider">
+    Click **Add** at the bottom, enter a name (for example `Best AI`), and choose **OpenAI API compatible** as the API type.
+  </Step>
+  <Step title="Enter the endpoint details">
+    - **API Key**: `sk-xxxx`
+    - **API Host**: `https://api.oaibest.com`
+    - **API Path**: leave empty
+  </Step>
+  <Step title="Add a model">
+    Add at least one model named `MODEL_ID`, exactly as on the site. Tick capability options as needed.
+  </Step>
+  <Step title="Check the connection">
+    Save and click **Check**. When it succeeds, start a new chat, pick the model and send a short message.
+  </Step>
+</Steps>
+
+## Test with curl
+
+```bash
+curl https://api.oaibest.com/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer sk-xxxx" \
+  -d '{
+    "model": "MODEL_ID",
+    "messages": [{"role": "user", "content": "Introduce yourself in one sentence."}]
+  }'
+```
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Check fails or returns 401">
+    The key is wrong, or API Host and the key belong to different sites. Fix them and check again.
+  </Accordion>
+  <Accordion title="404 or a duplicated /v1 in the path">
+    Set API Host to the root `https://api.oaibest.com` and leave API Path empty.
+  </Accordion>
+  <Accordion title="The model does not show up in chat">
+    Make sure the provider is saved and Check succeeds, then start a new chat and pick the model.
+  </Accordion>
+</AccordionGroup>
