@@ -1,0 +1,22 @@
+---
+title: "API 参考"
+description: "OAIBest API 的 AI 模型接口参考：聊天、图像、音频、视频、嵌入、重排序、审查和实时语音，可直接在页面中调试。"
+---
+
+本节列出 OAIBest API 提供的 AI 模型接口。每个接口页面都可以直接填入令牌发送测试请求，服务器地址为 `https://api.oaibest.com`。
+
+- 鉴权：所有接口都支持 `Authorization: Bearer sk-xxxx`。Claude 和 Gemini 原生格式也接受各自的请求头，见 [鉴权与 Base URL](/api/authentication)。
+- 模型 ID：请求中的 `model` 必须与站点上的模型 ID 完全一致，可通过 [列出模型](/api-reference/models/list/listmodels) 查询。
+- 计费：在页面中调试会真实调用模型并扣除额度。
+
+| 分类 | 说明 |
+| --- | --- |
+| 聊天 | OpenAI Chat Completions、Responses，Claude Messages，Gemini generateContent |
+| 补全 | OpenAI Completions（旧版文本补全） |
+| 图像 | OpenAI Images、Gemini 图片生成、通义千问图像 |
+| 音频 | 文本转语音、音频转录、音频翻译、Gemini 音频理解 |
+| 视频 | 通用视频任务、Sora、可灵、即梦格式 |
+| 嵌入、重排序、审查 | `/v1/embeddings`、`/v1/rerank`、`/v1/moderations` |
+| 实时语音 | `/v1/realtime`（WebSocket） |
+
+异步任务（视频等）的轮询规则见 [异步任务与下载](/api/async-tasks)。

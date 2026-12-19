@@ -1,0 +1,21 @@
+---
+title: "Async tasks and downloads"
+description: "How to submit, poll and download async generation tasks such as video, image and music, and how to avoid paying twice."
+---
+
+Video generation, Midjourney drawing and music generation are async. The submit request returns a task ID first, and you get the status and result from a query endpoint.
+
+## Workflow
+
+1. Save the task ID right after you submit.
+2. Query the status with the query endpoint that matches the submit endpoint, using the same site and the same key. For video, see [Get video generation task status](/en/api-reference/videos/getvideogeneration) and [Sora task status](/en/api-reference/videos/sora/getvideo).
+3. While the task is queued or processing, poll at a sensible interval. On `429`, poll less often. When the response has `Retry-After`, wait that long.
+4. When the task succeeds, save the files from the result. Sora-format videos can also be downloaded with [Get video content](/en/api-reference/videos/sora/getvideocontent).
+5. When the task fails or is canceled, stop polling and record the error and task ID.
+
+## Notes
+
+- Status values and result fields differ between endpoints. Follow each endpoint's reference.
+- Temporary links in results expire, so save files promptly. Do not share signed download URLs.
+- A request timeout does not mean the task was not created. Check existing tasks before you submit again, or you may pay twice.
+- You can also see your async and drawing tasks in [Task logs](/en/guide/task-log) in the console.

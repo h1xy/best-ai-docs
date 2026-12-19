@@ -9,11 +9,13 @@ When a request fails, test it on its own first with the curl command from the [Q
 
 | Status | Common cause | Fix |
 | --- | --- | --- |
-| `401` | The key is invalid, expired or disabled, or was copied with extra spaces | Check the key on the [Tokens page](https://api.oaibest.com/console/token) and copy it again |
+| `400` / `422` | Invalid JSON, a missing required field, a wrong model ID, or media in an unsupported format or size | Check the JSON, required fields, model ID and media |
+| `401` | The key is invalid, expired or disabled, was copied with extra spaces, or `Bearer` was added twice | Check the key on the [Tokens page](https://api.oaibest.com/console/token) and copy it again |
 | `403` | Not enough quota on the key or account, or the key cannot use this model | Check the account balance, the key's quota and the key's model settings |
 | `404` | Wrong path, usually an extra or missing `/v1` in the base URL | Fix the address using [Authentication and base URLs](/en/api/authentication) |
+| `413` | The uploaded file or request body is too large | Use a smaller file or body |
 | `429` | Too many requests; rate limit reached | Lower concurrency and retry later |
-| `500` / `502` / `503` | The upstream service is temporarily unavailable | Retry later or switch to another model |
+| `500` / `502` / `503` / `504` | The upstream service is temporarily unavailable or timed out | Keep the request ID and time, then retry later. For generation tasks, check the task status first so you do not pay twice |
 
 ## Model errors
 
@@ -37,3 +39,7 @@ When a request fails, test it on its own first with the curl command from the [Q
 | `https://api.oaibest.com` | Claude Code, Anthropic SDK, Gemini CLI, Google Gen AI SDK, Cherry Studio, Chatbox |
 
 Do not put a full endpoint path (such as `/v1/chat/completions`) in the base URL. Clients append it themselves.
+
+## Reporting a problem
+
+When you contact support, share only redacted requests, error messages, request IDs and times. Do not send full keys, private media or signed download links.

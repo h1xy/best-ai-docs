@@ -19,76 +19,420 @@
       {
         "language": "zh",
         "default": true,
-        "groups": [
+        "tabs": [
           {
-            "group": "快速开始",
-            "pages": [
-              "index",
-              "quickstart"
+            "tab": "指南",
+            "groups": [
+              {
+                "group": "快速开始",
+                "pages": [
+                  "index",
+                  "quickstart"
+                ]
+              },
+              {
+                "group": "用户指南",
+                "pages": [
+                  "guide/quick-start",
+                  "guide/auth",
+                  "guide/playground",
+                  "guide/chat-apps",
+                  "guide/overview",
+                  "guide/dashboard",
+                  "guide/token",
+                  "guide/log",
+                  "guide/audit-log",
+                  "guide/task-log",
+                  "guide/wallet",
+                  "guide/personal-setting",
+                  "guide/security",
+                  "guide/pricing",
+                  "guide/faq"
+                ]
+              },
+              {
+                "group": "API 基础",
+                "pages": [
+                  "api/authentication",
+                  "api/completion-object",
+                  "api/sdk",
+                  "api/reasoning",
+                  "api/async-tasks",
+                  "api/errors"
+                ]
+              },
+              {
+                "group": "客户端与 Agent 接入",
+                "pages": [
+                  "clients/overview",
+                  "clients/claude-code",
+                  "clients/codex",
+                  "clients/cursor",
+                  "clients/opencode",
+                  "clients/cline",
+                  "clients/gemini-cli",
+                  "clients/pi",
+                  "clients/magpie",
+                  "clients/hermes-agent",
+                  "clients/openclaw",
+                  "clients/cherry-studio",
+                  "clients/chatbox"
+                ]
+              }
             ]
           },
           {
-            "group": "API 基础",
-            "pages": [
-              "api/authentication",
-              "api/sdk",
-              "api/errors"
-            ]
-          },
-          {
-            "group": "客户端与 Agent 接入",
-            "pages": [
-              "clients/overview",
-              "clients/claude-code",
-              "clients/codex",
-              "clients/cursor",
-              "clients/opencode",
-              "clients/cline",
-              "clients/gemini-cli",
-              "clients/pi",
-              "clients/magpie",
-              "clients/hermes-agent",
-              "clients/openclaw",
-              "clients/cherry-studio",
-              "clients/chatbox"
+            "tab": "API 参考",
+            "groups": [
+              {
+                "group": "概览",
+                "pages": [
+                  "api-reference/introduction"
+                ]
+              },
+              {
+                "group": "音频（Audio）",
+                "pages": [
+                  "api-reference/audio/geminirelayv1beta-383836364",
+                  {
+                    "group": "原生OpenAI格式",
+                    "pages": [
+                      "api-reference/audio/openai/createspeech",
+                      "api-reference/audio/openai/createtranscription",
+                      "api-reference/audio/openai/createtranslation"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "聊天（Chat）",
+                "pages": [
+                  "api-reference/chat/createmessage",
+                  {
+                    "group": "原生Gemini格式",
+                    "pages": [
+                      "api-reference/chat/gemini/geminirelayv1beta-391536411",
+                      "api-reference/chat/gemini/geminirelayv1beta"
+                    ]
+                  },
+                  {
+                    "group": "原生OpenAI格式",
+                    "pages": [
+                      "api-reference/chat/openai/createchatcompletion",
+                      "api-reference/chat/openai/createresponse"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "补全（Completions）",
+                "pages": [
+                  "api-reference/completions/createcompletion"
+                ]
+              },
+              {
+                "group": "嵌入（Embeddings）",
+                "pages": [
+                  "api-reference/embeddings/createembedding",
+                  "api-reference/embeddings/createengineembedding"
+                ]
+              },
+              {
+                "group": "图像（Images）",
+                "pages": [
+                  {
+                    "group": "原生Gemini格式",
+                    "pages": [
+                      "api-reference/images/gemini/geminirelayv1beta-383837589",
+                      "api-reference/images/gemini/geminirelayv1beta-389846313"
+                    ]
+                  },
+                  {
+                    "group": "原生OpenAI格式",
+                    "pages": [
+                      "api-reference/images/openai/post-v1-images-edits",
+                      "api-reference/images/openai/post-v1-images-generations"
+                    ]
+                  },
+                  {
+                    "group": "通义千问OpenAI格式",
+                    "pages": [
+                      "api-reference/images/qwen/createimage",
+                      "api-reference/images/qwen/editimage"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "模型（Models）",
+                "pages": [
+                  {
+                    "group": "列出模型",
+                    "pages": [
+                      "api-reference/models/list/listmodels",
+                      "api-reference/models/list/listmodelsgemini"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "审查（Moderations）",
+                "pages": [
+                  "api-reference/moderations/createmoderation"
+                ]
+              },
+              {
+                "group": "实时语音（Realtime）",
+                "pages": [
+                  "api-reference/realtime/createrealtimesession"
+                ]
+              },
+              {
+                "group": "重排序（Rerank）",
+                "pages": [
+                  "api-reference/rerank/creatererank"
+                ]
+              },
+              {
+                "group": "视频（Videos）",
+                "pages": [
+                  "api-reference/videos/createvideogeneration",
+                  "api-reference/videos/getvideogeneration",
+                  {
+                    "group": "即梦格式",
+                    "pages": [
+                      "api-reference/videos/jimeng/createjimengvideo"
+                    ]
+                  },
+                  {
+                    "group": "可灵格式",
+                    "pages": [
+                      "api-reference/videos/kling/createklingimage2video",
+                      "api-reference/videos/kling/createklingtext2video",
+                      "api-reference/videos/kling/getklingimage2video",
+                      "api-reference/videos/kling/getklingtext2video"
+                    ]
+                  },
+                  {
+                    "group": "Sora格式",
+                    "pages": [
+                      "api-reference/videos/sora/createvideo",
+                      "api-reference/videos/sora/getvideo",
+                      "api-reference/videos/sora/getvideocontent"
+                    ]
+                  }
+                ]
+              }
             ]
           }
         ]
       },
       {
         "language": "en",
-        "groups": [
+        "tabs": [
           {
-            "group": "Get started",
-            "pages": [
-              "en/index",
-              "en/quickstart"
+            "tab": "Guides",
+            "groups": [
+              {
+                "group": "Get started",
+                "pages": [
+                  "en/index",
+                  "en/quickstart"
+                ]
+              },
+              {
+                "group": "User guide",
+                "pages": [
+                  "en/guide/quick-start",
+                  "en/guide/auth",
+                  "en/guide/playground",
+                  "en/guide/chat-apps",
+                  "en/guide/overview",
+                  "en/guide/dashboard",
+                  "en/guide/token",
+                  "en/guide/log",
+                  "en/guide/audit-log",
+                  "en/guide/task-log",
+                  "en/guide/wallet",
+                  "en/guide/personal-setting",
+                  "en/guide/security",
+                  "en/guide/pricing",
+                  "en/guide/faq"
+                ]
+              },
+              {
+                "group": "API basics",
+                "pages": [
+                  "en/api/authentication",
+                  "en/api/completion-object",
+                  "en/api/sdk",
+                  "en/api/reasoning",
+                  "en/api/async-tasks",
+                  "en/api/errors"
+                ]
+              },
+              {
+                "group": "Clients and agents",
+                "pages": [
+                  "en/clients/overview",
+                  "en/clients/claude-code",
+                  "en/clients/codex",
+                  "en/clients/cursor",
+                  "en/clients/opencode",
+                  "en/clients/cline",
+                  "en/clients/gemini-cli",
+                  "en/clients/pi",
+                  "en/clients/magpie",
+                  "en/clients/hermes-agent",
+                  "en/clients/openclaw",
+                  "en/clients/cherry-studio",
+                  "en/clients/chatbox"
+                ]
+              }
             ]
           },
           {
-            "group": "API basics",
-            "pages": [
-              "en/api/authentication",
-              "en/api/sdk",
-              "en/api/errors"
-            ]
-          },
-          {
-            "group": "Clients and agents",
-            "pages": [
-              "en/clients/overview",
-              "en/clients/claude-code",
-              "en/clients/codex",
-              "en/clients/cursor",
-              "en/clients/opencode",
-              "en/clients/cline",
-              "en/clients/gemini-cli",
-              "en/clients/pi",
-              "en/clients/magpie",
-              "en/clients/hermes-agent",
-              "en/clients/openclaw",
-              "en/clients/cherry-studio",
-              "en/clients/chatbox"
+            "tab": "API reference",
+            "groups": [
+              {
+                "group": "Overview",
+                "pages": [
+                  "en/api-reference/introduction"
+                ]
+              },
+              {
+                "group": "Audio",
+                "pages": [
+                  "en/api-reference/audio/geminirelayv1beta-383836364",
+                  {
+                    "group": "OpenAI format",
+                    "pages": [
+                      "en/api-reference/audio/openai/createspeech",
+                      "en/api-reference/audio/openai/createtranscription",
+                      "en/api-reference/audio/openai/createtranslation"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Chat",
+                "pages": [
+                  "en/api-reference/chat/createmessage",
+                  {
+                    "group": "Gemini format",
+                    "pages": [
+                      "en/api-reference/chat/gemini/geminirelayv1beta-391536411",
+                      "en/api-reference/chat/gemini/geminirelayv1beta"
+                    ]
+                  },
+                  {
+                    "group": "OpenAI format",
+                    "pages": [
+                      "en/api-reference/chat/openai/createchatcompletion",
+                      "en/api-reference/chat/openai/createresponse"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Completions",
+                "pages": [
+                  "en/api-reference/completions/createcompletion"
+                ]
+              },
+              {
+                "group": "Embeddings",
+                "pages": [
+                  "en/api-reference/embeddings/createembedding",
+                  "en/api-reference/embeddings/createengineembedding"
+                ]
+              },
+              {
+                "group": "Images",
+                "pages": [
+                  {
+                    "group": "Gemini format",
+                    "pages": [
+                      "en/api-reference/images/gemini/geminirelayv1beta-383837589",
+                      "en/api-reference/images/gemini/geminirelayv1beta-389846313"
+                    ]
+                  },
+                  {
+                    "group": "OpenAI format",
+                    "pages": [
+                      "en/api-reference/images/openai/post-v1-images-edits",
+                      "en/api-reference/images/openai/post-v1-images-generations"
+                    ]
+                  },
+                  {
+                    "group": "Qwen OpenAI format",
+                    "pages": [
+                      "en/api-reference/images/qwen/createimage",
+                      "en/api-reference/images/qwen/editimage"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Models",
+                "pages": [
+                  {
+                    "group": "List models",
+                    "pages": [
+                      "en/api-reference/models/list/listmodels",
+                      "en/api-reference/models/list/listmodelsgemini"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Moderations",
+                "pages": [
+                  "en/api-reference/moderations/createmoderation"
+                ]
+              },
+              {
+                "group": "Realtime",
+                "pages": [
+                  "en/api-reference/realtime/createrealtimesession"
+                ]
+              },
+              {
+                "group": "Rerank",
+                "pages": [
+                  "en/api-reference/rerank/creatererank"
+                ]
+              },
+              {
+                "group": "Videos",
+                "pages": [
+                  "en/api-reference/videos/createvideogeneration",
+                  "en/api-reference/videos/getvideogeneration",
+                  {
+                    "group": "Jimeng format",
+                    "pages": [
+                      "en/api-reference/videos/jimeng/createjimengvideo"
+                    ]
+                  },
+                  {
+                    "group": "Kling format",
+                    "pages": [
+                      "en/api-reference/videos/kling/createklingimage2video",
+                      "en/api-reference/videos/kling/createklingtext2video",
+                      "en/api-reference/videos/kling/getklingimage2video",
+                      "en/api-reference/videos/kling/getklingtext2video"
+                    ]
+                  },
+                  {
+                    "group": "Sora format",
+                    "pages": [
+                      "en/api-reference/videos/sora/createvideo",
+                      "en/api-reference/videos/sora/getvideo",
+                      "en/api-reference/videos/sora/getvideocontent"
+                    ]
+                  }
+                ]
+              }
             ]
           }
         ]

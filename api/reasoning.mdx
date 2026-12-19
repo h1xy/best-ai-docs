@@ -1,0 +1,58 @@
+---
+title: "思考与推理参数速查"
+description: "在 OpenAI、Claude、Gemini、DeepSeek、GLM 等接口格式中开启和调节模型思考（推理）强度的参数对照表。"
+---
+
+不同接口格式控制思考强度的参数不同。下表列出常用写法，具体可用取值以模型支持为准。
+
+| 接口 | 参数 | 取值 | 注意 |
+| --- | --- | --- | --- |
+| OpenAI Chat Completions | `reasoning_effort` | `none` / `minimal` / `low` / `medium` / `high` / `xhigh` / `max`（按模型） | 不同模型支持的取值不同，例如部分模型不支持 `none` |
+| OpenAI Responses | `reasoning.effort` 和 `reasoning.summary` | effort 同上；summary 为 `auto` / `concise` / `detailed` | effort 不为 `none` 时，不要传 `temperature` 和 `top_p` |
+| Claude 原生 | `thinking: {"type": "adaptive"}` 和 `output_config.effort` | `low` / `medium` / `high` / `xhigh` / `max` | Claude 5.x 不再接受 `type: enabled` 加 `budget_tokens` |
+| Gemini 原生 | `generationConfig.thinkingConfig.thinkingLevel` | `low` / `medium` / `high` | Gemini 2.5 系列使用 `thinkingBudget` |
+| DeepSeek V4 | `thinking: {"type": ...}` 和 `reasoning_effort` | `enabled` / `disabled`；`low` / `high` / `max` | |
+| GLM-5.3 | `thinking: {"type": "enabled"}` 和 `reasoning_effort` | `low` / `high` / `max`（默认 `max`） | 不能设为 `disabled` |
+
+## 示例
+
+<CodeGroup>
+
+```json OpenAI Chat Completions
+{
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "high",
+  "messages": [{"role": "user", "content": "证明根号 2 是无理数。"}]
+}
+```
+
+```json OpenAI Responses
+{
+  "model": "gpt-6.2-sol",
+  "reasoning": {"effort": "medium", "summary": "auto"},
+  "input": "证明根号 2 是无理数。"
+}
+```
+
+```json Claude 原生
+{
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4096,
+  "thinking": {"type": "adaptive"},
+  "output_config": {"effort": "high"},
+  "messages": [{"role": "user", "content": "证明根号 2 是无理数。"}]
+}
+```
+
+```json Gemini 原生
+{
+  "contents": [{"role": "user", "parts": [{"text": "证明根号 2 是无理数。"}]}],
+  "generationConfig": {
+    "thinkingConfig": {"thinkingLevel": "high"}
+  }
+}
+```
+
+</CodeGroup>
+
+示例中的模型 ID 仅作演示，请替换为 [模型定价页](https://api.oaibest.com/pricing) 或 `/v1/models` 中可用的模型。各接口的完整字段见 [API 参考](/api-reference/introduction)。
